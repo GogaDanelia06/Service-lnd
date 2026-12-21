@@ -12,7 +12,8 @@ const HEIGHT: Record<Exclude<SectionHeight, 'custom'>, { pad: string; minHeight:
   small: { pad: '3.3vmax', minHeight: '33vh' },
   medium: { pad: '6.6vmax', minHeight: '66vh' },
   large: { pad: '10vmax', minHeight: '100vh' },
-  hero: { pad: '3.4vmax', minHeight: '100svh' },
+  // Hero photos are 16:10, so 62.5vw shows them whole on screens wider than that.
+  hero: { pad: '3.4vmax', minHeight: 'max(100svh, 62.5vw)' },
 };
 
 export type BackgroundImage = {
@@ -20,7 +21,6 @@ export type BackgroundImage = {
   alt?: string;
 
   overlay?: number;
-  scrim?: string;
   priority?: boolean;
 
   position?: string;
@@ -89,13 +89,6 @@ export function Section({
             className="absolute inset-0 bg-black"
             style={{ opacity: background.overlay ?? 0.15 }}
           />
-          {background.scrim ? (
-            <div
-              aria-hidden
-              className="absolute inset-0"
-              style={{ background: background.scrim }}
-            />
-          ) : null}
         </div>
       ) : null}
 

@@ -2,7 +2,7 @@ export const home = {
   hero: {
     image: '/images/hero-home.jpg',
     alt: 'თანამედროვე თეთრი სახლი ტერაკოტისფერი დეტალებით ღია ველზე',
-    headline: 'პროექტირება, მშენებლობა და რემონტი — პროფესიონალური ხედვით, იდეიდან დასრულებამდე.',
+    headline: 'პროექტირება · მშენებლობა · რემონტი',
   },
   bleed: {
     image: '/images/home-bleed.jpg',

@@ -2,8 +2,7 @@ export const home = {
   hero: {
     image: '/images/hero-home.jpg',
     alt: 'A modern white house with terracotta details in an open field',
-    headline:
-      'Design, construction and renovation — a professional eye, from the first idea to the finished result.',
+    headline: 'Design · Construction · Renovation',
   },
   bleed: {
     image: '/images/home-bleed.jpg',

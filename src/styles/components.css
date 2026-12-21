@@ -30,8 +30,7 @@
     padding-block: 1.6px;
   }
 
-  .underline-swipe:hover,
-  .underline-swipe[data-active='true'] {
+  .underline-swipe:hover {
     background-size: 100% 1px;
   }
 

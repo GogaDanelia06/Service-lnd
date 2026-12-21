@@ -19,26 +19,20 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
       <Section
         height="hero"
         theme="white"
-        className="content-end"
+        className="content-stretch"
         background={{
           src: home.hero.image,
           alt: home.hero.alt,
           overlay: 0,
           priority: true,
-          // Never crop the sky: the header sits in it, clear of the roof below.
-          position: '50% 0%',
-          scrim:
-            'linear-gradient(to top, rgb(0 0 0 / 0.78) 0%, rgb(0 0 0 / 0.72) 26%, transparent 62%)',
         }}
       >
-        <SectionContent>
-          <FluidGrid>
-            <FluidSpan span={{ desktop: [2, 22], mobile: [2, 10] }}>
-              <h1 className="display text-[var(--color-paper)] [--fs:1.9] max-fe:mb-[calc(var(--site-gutter)-3.4vmax-0.2em)] max-fe:text-[4.5vw]">
-                {mtavruli(home.hero.headline)}
-              </h1>
-            </FluidSpan>
-          </FluidGrid>
+        {/* The photo can be taller than the screen; keep the headline in view. */}
+        <SectionContent className="site-pad !sticky bottom-0 self-end">
+          {/* On the right; the 2.1vw cap keeps it clear of the armchair in the photo. */}
+          <h1 className="display text-right whitespace-nowrap text-[var(--color-paper)] [--fs:1.9] [text-shadow:0_1px_10px_rgb(0_0_0/0.5)] max-fe:mb-[calc(var(--site-gutter)-3.4vmax-0.2em)] max-fe:portrait:text-[3.7vw] landscape:text-[min(2.1vw,calc(1.9rem+0.9*var(--type-step)))]">
+            {mtavruli(home.hero.headline)}
+          </h1>
         </SectionContent>
       </Section>
 

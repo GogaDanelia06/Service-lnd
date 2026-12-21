@@ -57,8 +57,6 @@ export function MobileNav({
         aria-controls={panelId}
         onClick={() => (open ? close() : setOpen(true))}
         className="relative z-30 -mr-3 grid h-11 w-11 place-items-center"
-        // The header can be white over a dark hero; the open panel is always white.
-        style={open ? { color: 'var(--color-ink)' } : undefined}
       >
         <span className="sr-only">{open ? ui.closeMenu : ui.openMenu}</span>
         <span aria-hidden className="relative block h-[13px] w-[26px]">

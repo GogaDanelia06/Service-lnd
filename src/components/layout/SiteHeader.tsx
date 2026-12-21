@@ -38,7 +38,7 @@ export function SiteHeader({
   return (
     <header
       data-theme="white"
-      className="absolute inset-x-0 top-0 z-10 flex min-h-[var(--header-height)] items-center text-[var(--fg)]"
+      className="absolute inset-x-0 top-0 z-10 flex h-[var(--header-height)] items-center text-[var(--fg)]"
     >
       <div className="site-pad grid w-full grid-cols-[1fr_auto_1fr] items-center gap-6">
         <PrimaryNav locale={locale} nav={nav} label={ui.nav.primary} pathname={pathname} />
@@ -48,7 +48,7 @@ export function SiteHeader({
           aria-label={`${site.name} — ${ui.home}`}
           className="col-start-2 relative z-30 flex items-center"
         >
-          <Logo className="h-[var(--logo-height)] w-auto text-[var(--color-ink)]" />
+          <Logo className="h-[var(--logo-height)] w-auto" />
         </Link>
 
         <div className="col-start-3 flex items-center justify-end gap-5">
