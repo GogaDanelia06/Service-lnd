@@ -83,7 +83,7 @@ export function MobileNav({
       >
         <nav
           aria-label={ui.nav.primary}
-          className="site-pad flex min-h-full flex-col justify-between pt-[var(--header-height)] pb-[var(--header-pad-y)]"
+          className="site-pad flex min-h-full flex-col justify-between pt-[var(--header-height)] pb-[var(--site-gutter)]"
         >
           <ul className="flex flex-1 flex-col content-center justify-center">
             {items.map((item) => (

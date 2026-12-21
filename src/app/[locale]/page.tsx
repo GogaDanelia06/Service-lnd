@@ -25,6 +25,8 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
           alt: home.hero.alt,
           overlay: 0,
           priority: true,
+          // Never crop the sky: the header sits in it, clear of the roof below.
+          position: '50% 0%',
           scrim:
             'linear-gradient(to top, rgb(0 0 0 / 0.78) 0%, rgb(0 0 0 / 0.72) 26%, transparent 62%)',
         }}

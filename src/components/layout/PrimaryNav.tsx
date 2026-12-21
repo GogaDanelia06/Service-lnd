@@ -27,7 +27,7 @@ export function PrimaryNav({
   const [dismissed, setDismissed] = useState<string | null>(null);
 
   return (
-    <nav aria-label={label} className="col-start-1 max-[1130px]:hidden">
+    <nav aria-label={label} className="col-start-1 justify-self-end max-[1130px]:hidden">
       <ul className="flex items-center gap-[17px] text-[length:var(--header-text)] font-semibold">
         {nav.map((item) => {
           const active = isActive(pathname, locale, item.href);

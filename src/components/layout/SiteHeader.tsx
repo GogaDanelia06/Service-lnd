@@ -40,7 +40,7 @@ export function SiteHeader({
       data-theme="white"
       className="absolute inset-x-0 top-0 z-10 flex min-h-[var(--header-height)] items-center text-[var(--fg)]"
     >
-      <div className="site-pad grid w-full grid-cols-[1fr_auto_1fr] items-center gap-6 py-[var(--header-pad-y)]">
+      <div className="site-pad grid w-full grid-cols-[1fr_auto_1fr] items-center gap-[clamp(1.5rem,calc(15vw-9rem),5rem)]">
         <PrimaryNav locale={locale} nav={nav} label={ui.nav.primary} pathname={pathname} />
 
         <Link
@@ -51,7 +51,7 @@ export function SiteHeader({
           <Logo className="h-[var(--logo-height)] w-auto text-[var(--color-ink)]" />
         </Link>
 
-        <div className="col-start-3 flex items-center justify-end gap-5">
+        <div className="col-start-3 flex items-center justify-end gap-5 min-[1130px]:justify-start">
           <div className="flex items-center gap-6 text-[length:var(--header-text)] max-[1130px]:hidden">
             {linked.length > 0 ? (
               <ul className="flex items-center gap-4">
