@@ -76,7 +76,9 @@ export function Section({
             alt={background.alt ?? ''}
             fill
             priority={background.priority}
-            sizes="100vw"
+            // Portrait phones crop a full-bleed cover hard: the image is scaled to the
+            // container's height, so it needs several times the viewport width.
+            sizes="(max-width: 767px) 260vw, 100vw"
             className="object-cover"
             style={{ objectPosition: background.position ?? '50% 50%' }}
           />

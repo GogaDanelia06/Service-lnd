@@ -23,15 +23,59 @@ export const projects: Project[] = [
     gallery: [
       {
         src: '/images/project-one-01.jpg',
-        alt: 'ფასადზე შენარჩუნებული ორიგინალი ფანჯრის ღიობი',
+        alt: 'ტერასა მთლიან მინის კედლებთან და ბეტონის საფეხურები',
         span: 'half',
       },
       {
         src: '/images/project-one-02.jpg',
-        alt: 'შენარჩუნებული კონსტრუქციის აგურის წყობა',
+        alt: 'აუზი და შეზლონგები სახლის წინ',
         span: 'half',
       },
-      { src: '/images/project-one-03.jpg', alt: 'ფერდობზე  მოცულობები', span: 'full' },
+      {
+        src: '/images/project-one-03.jpg',
+        alt: 'შეზლონგი აუზის პირას',
+        span: 'half',
+      },
+      {
+        src: '/images/project-one-04.jpg',
+        alt: 'აუზის კიდე და ხედი სახლისკენ',
+        span: 'half',
+      },
+      {
+        src: '/images/project-one-05.jpg',
+        alt: 'გრძელი ტერაკოტისფერი სახლი გაზონზე',
+        span: 'half',
+      },
+      {
+        src: '/images/project-one-06.jpg',
+        alt: 'შიდა ეზოს ხე ტერაკოტისფერი ფასადის ჩარჩოში',
+        span: 'half',
+      },
+      {
+        src: '/images/project-one-07.jpg',
+        alt: 'მისაღები, გახსნილი ტერასისკენ',
+        span: 'half',
+      },
+      {
+        src: '/images/project-one-08.jpg',
+        alt: 'მინის მოცულობა ბაღის მხრიდან',
+        span: 'half',
+      },
+      {
+        src: '/images/project-one-09.jpg',
+        alt: 'შეზლონგები აუზთან მზეზე',
+        span: 'half',
+      },
+      {
+        src: '/images/project-one-10.jpg',
+        alt: 'გვერდითი ფასადი და ბილიკი მის გასწვრივ',
+        span: 'half',
+      },
+      {
+        src: '/images/project-one-11.jpg',
+        alt: 'დასაჯდომი ადგილი შიდა ეზოში, ხის ქვეშ',
+        span: 'half',
+      },
     ],
   },
   {
@@ -54,9 +98,61 @@ export const projects: Project[] = [
       'ორმოცდაერთი ხე დაირგო მანამ, სანამ ერთი ფილაც დაიდებოდა — ასე რომ ვარჯს მოედნის გახსნამდე ორი ზაფხულის ზრდა ჰქონდა.',
     ],
     gallery: [
-      { src: '/images/project-two-01.jpg', alt: 'ხის ბილიკი პავილიონისკენ', span: 'half' },
-      { src: '/images/project-two-02.jpg', alt: 'ხიდის კონსტრუქცია ქვემოდან', span: 'half' },
-      { src: '/images/project-two-03.jpg', alt: 'გრძელი ბოგირი წყალზე', span: 'full' },
+      {
+        src: '/images/project-two-01.jpg',
+        alt: 'ბეტონის ფასადი ხმელი ხითა და ბუჩქებით',
+        span: 'half',
+      },
+      {
+        src: '/images/project-two-02.jpg',
+        alt: 'სამზარეულო და სასადილო მინის კედლის მიღმა',
+        span: 'half',
+      },
+      {
+        src: '/images/project-two-03.jpg',
+        alt: 'ფასადის ფანჯრები ქვის ლანდშაფტის ზემოთ',
+        span: 'half',
+      },
+      {
+        src: '/images/project-two-04.jpg',
+        alt: 'სახლის კუთხე და აუზი სიღრმეში',
+        span: 'half',
+      },
+      {
+        src: '/images/project-two-05.jpg',
+        alt: 'ტერასა აუზთან და წითელი მაგიდა',
+        span: 'half',
+      },
+      {
+        src: '/images/project-two-06.jpg',
+        alt: 'სახლის ფართო ხედი ხრეშის ზოლიდან',
+        span: 'half',
+      },
+      {
+        src: '/images/project-two-07.jpg',
+        alt: 'აუზი და ბეტონის ბილიკი სახლისკენ',
+        span: 'half',
+      },
+      {
+        src: '/images/project-two-08.jpg',
+        alt: 'მინის კუთხე და ხმელი ხე ხრეშში',
+        span: 'half',
+      },
+      {
+        src: '/images/project-two-09.jpg',
+        alt: 'მინის მოცულობა აუზის ზემოთ',
+        span: 'half',
+      },
+      {
+        src: '/images/project-two-10.jpg',
+        alt: 'სასადილო მაგიდა ხის პანელების ფონზე',
+        span: 'half',
+      },
+      {
+        src: '/images/project-two-11.jpg',
+        alt: 'მისაღები დივანით და დიდი ნამუშევრით',
+        span: 'half',
+      },
     ],
   },
   {
@@ -79,13 +175,46 @@ export const projects: Project[] = [
       'სამივე დასი ახლა საერთო სეზონს გეგმავს. ეს დავალებაში არავის უთხოვია.',
     ],
     gallery: [
-      { src: '/images/project-three-01.jpg', alt: 'ქვის ღიობი არსებულ ფასადზე', span: 'half' },
       {
-        src: '/images/project-three-02.jpg',
-        alt: 'ქუჩის ფასადი, შესასვლელი სიღრმეში',
+        src: '/images/project-three-01.jpg',
+        alt: 'ბეტონის სახლის ფრონტალური ხედი გაზონიდან',
         span: 'half',
       },
-      { src: '/images/project-three-03.jpg', alt: 'ქალაქის სილუეტი ღამით', span: 'full' },
+      {
+        src: '/images/project-three-02.jpg',
+        alt: 'სახლი ფერდობზე, ფასადის ვერტიკალური რიტმით',
+        span: 'half',
+      },
+      {
+        src: '/images/project-three-03.jpg',
+        alt: 'აუზი და ტერასა სახლის წინ',
+        span: 'half',
+      },
+      {
+        src: '/images/project-three-04.jpg',
+        alt: 'ტერასა მინის მოაჯირით ბაღის ზემოთ',
+        span: 'half',
+      },
+      {
+        src: '/images/project-three-05.jpg',
+        alt: 'მუქი ფასადი ვერტიკალური ელემენტებით',
+        span: 'half',
+      },
+      {
+        src: '/images/project-three-06.jpg',
+        alt: 'შეზლონგები აუზის პირას',
+        span: 'half',
+      },
+      {
+        src: '/images/project-three-07.jpg',
+        alt: 'სახლის ანარეკლი აუზის მშვიდ ზედაპირზე',
+        span: 'half',
+      },
+      {
+        src: '/images/project-three-08.jpg',
+        alt: 'მინის ატრიუმი შიდა ბაღის გარშემო',
+        span: 'half',
+      },
     ],
   },
   {
@@ -108,13 +237,61 @@ export const projects: Project[] = [
       'ექვსიდან სამი უბანი უკვე შენდება, თითოეული სხვადასხვა არქიტექტორთან. სწორედ ეს იყო მიზანი.',
     ],
     gallery: [
-      { src: '/images/project-four-01.jpg', alt: 'ტერიტორია და სანაპირო ჰაერიდან', span: 'half' },
       {
-        src: '/images/project-four-02.jpg',
-        alt: 'განათებული ქუჩა პირველ დასრულებულ კვარტლებს შორის',
+        src: '/images/project-four-01.jpg',
+        alt: 'გრძელი სახლი აუზითა და ფართო გაზონით',
         span: 'half',
       },
-      { src: '/images/project-four-03.jpg', alt: 'სანაპირო ღამით', span: 'full' },
+      {
+        src: '/images/project-four-02.jpg',
+        alt: 'სახლის ხედი გაზონის გასწვრივ',
+        span: 'half',
+      },
+      {
+        src: '/images/project-four-03.jpg',
+        alt: 'აუზი და განათებული ინტერიერი საღამოს',
+        span: 'half',
+      },
+      {
+        src: '/images/project-four-04.jpg',
+        alt: 'დაჩრდილული ტერასა აუზის ხედით',
+        span: 'half',
+      },
+      {
+        src: '/images/project-four-05.jpg',
+        alt: 'სახლის ფრონტალური ხედი გაზონიდან',
+        span: 'half',
+      },
+      {
+        src: '/images/project-four-06.jpg',
+        alt: 'ბილიკი ტერასასთან და მინის ფასადი',
+        span: 'half',
+      },
+      {
+        src: '/images/project-four-07.jpg',
+        alt: 'საძინებლის მინა გამწვანების ზოლის ზემოთ',
+        span: 'half',
+      },
+      {
+        src: '/images/project-four-08.jpg',
+        alt: 'სამზარეულო მარმარილოს კუნძულით',
+        span: 'half',
+      },
+      {
+        src: '/images/project-four-09.jpg',
+        alt: 'სასადილო ზონა სამზარეულოსთან',
+        span: 'half',
+      },
+      {
+        src: '/images/project-four-10.jpg',
+        alt: 'მისაღები ტყავის სავარძლით',
+        span: 'half',
+      },
+      {
+        src: '/images/project-four-11.jpg',
+        alt: 'სააბაზანო ცალკე მდგომი აბაზანით',
+        span: 'half',
+      },
     ],
   },
 ];

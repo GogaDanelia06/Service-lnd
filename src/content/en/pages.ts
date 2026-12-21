@@ -1,7 +1,7 @@
 export const home = {
   hero: {
     image: '/images/hero-home.jpg',
-    alt: 'A brutalist concrete tower against open sky',
+    alt: 'A modern white house with terracotta details in an open field',
     headline:
       'Design, construction and renovation — a professional eye, from the first idea to the finished result.',
   },
@@ -54,7 +54,7 @@ export const about = {
     body: 'Our work rests on a few principles that matter. Combining accountability with quality, we set a proper standard and keep communication effective. Holding a high standard and staying dependable on every job is what counts for us.',
     action: { label: 'Contact Us', href: '/contact' },
     image: '/images/cta-about.jpg',
-    alt: 'A concrete underpass lit from the far end',
+    alt: 'Two concrete volumes with a tree standing between them',
   },
 };
 

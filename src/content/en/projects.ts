@@ -21,9 +21,61 @@ export const projects: Project[] = [
       'Residents stayed in place through two of the three construction phases. That constraint shaped more of the design than any drawing did — every detail had to be buildable one storey at a time, from the outside, without a crane on the street.',
     ],
     gallery: [
-      { src: '/images/project-one-01.jpg', alt: 'An original window opening retained in the facade', span: 'half' },
-      { src: '/images/project-one-02.jpg', alt: 'Brickwork of the retained structure', span: 'half' },
-      { src: '/images/project-one-03.jpg', alt: 'Rendered volumes stepping down the slope', span: 'full' },
+      {
+        src: '/images/project-one-01.jpg',
+        alt: 'Terrace with full-height glazing and concrete steps',
+        span: 'half',
+      },
+      {
+        src: '/images/project-one-02.jpg',
+        alt: 'Pool and loungers in front of the house',
+        span: 'half',
+      },
+      {
+        src: '/images/project-one-03.jpg',
+        alt: 'A lounger at the edge of the pool',
+        span: 'half',
+      },
+      {
+        src: '/images/project-one-04.jpg',
+        alt: 'The pool edge, looking back at the house',
+        span: 'half',
+      },
+      {
+        src: '/images/project-one-05.jpg',
+        alt: 'The long terracotta house across the lawn',
+        span: 'half',
+      },
+      {
+        src: '/images/project-one-06.jpg',
+        alt: 'Courtyard tree framed by the terracotta facade',
+        span: 'half',
+      },
+      {
+        src: '/images/project-one-07.jpg',
+        alt: 'Living room opening onto the terrace',
+        span: 'half',
+      },
+      {
+        src: '/images/project-one-08.jpg',
+        alt: 'The glazed volume seen from the garden',
+        span: 'half',
+      },
+      {
+        src: '/images/project-one-09.jpg',
+        alt: 'Loungers beside the pool in full sun',
+        span: 'half',
+      },
+      {
+        src: '/images/project-one-10.jpg',
+        alt: 'The side elevation and the path along it',
+        span: 'half',
+      },
+      {
+        src: '/images/project-one-11.jpg',
+        alt: 'Seating in the courtyard, under the tree',
+        span: 'half',
+      },
     ],
   },
   {
@@ -46,9 +98,61 @@ export const projects: Project[] = [
       'Forty-one trees were planted before any paving was set, so the canopy had two summers of growth before the square opened.',
     ],
     gallery: [
-      { src: '/images/project-two-01.jpg', alt: 'Timber walkway running out to the pavilion', span: 'half' },
-      { src: '/images/project-two-02.jpg', alt: 'Bridge structure seen from underneath', span: 'half' },
-      { src: '/images/project-two-03.jpg', alt: 'The long pier reaching out over the water', span: 'full' },
+      {
+        src: '/images/project-two-01.jpg',
+        alt: 'Concrete facade with a bare tree and planting',
+        span: 'half',
+      },
+      {
+        src: '/images/project-two-02.jpg',
+        alt: 'Kitchen and dining room behind the glass wall',
+        span: 'half',
+      },
+      {
+        src: '/images/project-two-03.jpg',
+        alt: 'Facade windows above the stone landscaping',
+        span: 'half',
+      },
+      {
+        src: '/images/project-two-04.jpg',
+        alt: 'The corner of the house, pool beyond',
+        span: 'half',
+      },
+      {
+        src: '/images/project-two-05.jpg',
+        alt: 'Terrace by the pool with a red table',
+        span: 'half',
+      },
+      {
+        src: '/images/project-two-06.jpg',
+        alt: 'Wide view of the house from the gravel',
+        span: 'half',
+      },
+      {
+        src: '/images/project-two-07.jpg',
+        alt: 'The pool and the concrete path to the house',
+        span: 'half',
+      },
+      {
+        src: '/images/project-two-08.jpg',
+        alt: 'Glazed corner with a bare tree in the gravel',
+        span: 'half',
+      },
+      {
+        src: '/images/project-two-09.jpg',
+        alt: 'The glazed volume above the pool',
+        span: 'half',
+      },
+      {
+        src: '/images/project-two-10.jpg',
+        alt: 'Dining table against the timber panelling',
+        span: 'half',
+      },
+      {
+        src: '/images/project-two-11.jpg',
+        alt: 'Living room with a sofa and a large artwork',
+        span: 'half',
+      },
     ],
   },
   {
@@ -71,9 +175,46 @@ export const projects: Project[] = [
       'The three companies now programme a shared season. Nobody asked for that in the brief.',
     ],
     gallery: [
-      { src: '/images/project-three-01.jpg', alt: 'Stone doorway in the existing elevation', span: 'half' },
-      { src: '/images/project-three-02.jpg', alt: 'The street elevation, entrance beyond', span: 'half' },
-      { src: '/images/project-three-03.jpg', alt: 'The city skyline after dark', span: 'full' },
+      {
+        src: '/images/project-three-01.jpg',
+        alt: 'The concrete house head-on from the lawn',
+        span: 'half',
+      },
+      {
+        src: '/images/project-three-02.jpg',
+        alt: 'The house on the slope, facade fins in rhythm',
+        span: 'half',
+      },
+      {
+        src: '/images/project-three-03.jpg',
+        alt: 'Pool and terrace in front of the house',
+        span: 'half',
+      },
+      {
+        src: '/images/project-three-04.jpg',
+        alt: 'Terrace with a glass balustrade over the garden',
+        span: 'half',
+      },
+      {
+        src: '/images/project-three-05.jpg',
+        alt: 'The dark facade and its vertical fins',
+        span: 'half',
+      },
+      {
+        src: '/images/project-three-06.jpg',
+        alt: 'Loungers at the edge of the pool',
+        span: 'half',
+      },
+      {
+        src: '/images/project-three-07.jpg',
+        alt: 'The house mirrored in the still pool',
+        span: 'half',
+      },
+      {
+        src: '/images/project-three-08.jpg',
+        alt: 'Glazed atrium around the inner garden',
+        span: 'half',
+      },
     ],
   },
   {
@@ -96,9 +237,61 @@ export const projects: Project[] = [
       'Three of the six neighbourhoods are now on site, each with a different architect. That was the point.',
     ],
     gallery: [
-      { src: '/images/project-four-01.jpg', alt: 'The site and its waterfront, seen from the air', span: 'half' },
-      { src: '/images/project-four-02.jpg', alt: 'A lit street between the first completed blocks', span: 'half' },
-      { src: '/images/project-four-03.jpg', alt: 'The waterfront at night', span: 'full' },
+      {
+        src: '/images/project-four-01.jpg',
+        alt: 'The long house with its pool and open lawn',
+        span: 'half',
+      },
+      {
+        src: '/images/project-four-02.jpg',
+        alt: 'The house seen along the lawn',
+        span: 'half',
+      },
+      {
+        src: '/images/project-four-03.jpg',
+        alt: 'Pool and lit interiors at dusk',
+        span: 'half',
+      },
+      {
+        src: '/images/project-four-04.jpg',
+        alt: 'Sheltered terrace looking onto the pool',
+        span: 'half',
+      },
+      {
+        src: '/images/project-four-05.jpg',
+        alt: 'The house head-on from the lawn',
+        span: 'half',
+      },
+      {
+        src: '/images/project-four-06.jpg',
+        alt: 'The path beside the terrace and the glass facade',
+        span: 'half',
+      },
+      {
+        src: '/images/project-four-07.jpg',
+        alt: 'Bedroom glazing above the planted strip',
+        span: 'half',
+      },
+      {
+        src: '/images/project-four-08.jpg',
+        alt: 'Kitchen with a marble island',
+        span: 'half',
+      },
+      {
+        src: '/images/project-four-09.jpg',
+        alt: 'Dining area beside the kitchen',
+        span: 'half',
+      },
+      {
+        src: '/images/project-four-10.jpg',
+        alt: 'Living room with a leather armchair',
+        span: 'half',
+      },
+      {
+        src: '/images/project-four-11.jpg',
+        alt: 'Bathroom with a freestanding bath',
+        span: 'half',
+      },
     ],
   },
 ];
