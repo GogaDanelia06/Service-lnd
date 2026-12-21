@@ -5,6 +5,7 @@ import { FluidGrid, FluidSpan } from '@/components/fluid/FluidGrid';
 import { Section, SectionContent } from '@/components/fluid/Section';
 import type { Service } from '@/content';
 import { mtavruli } from '@/lib/mtavruli';
+import { blurFor } from '@/lib/blur';
 
 export function ServiceGroup({ items, heading }: { items: Service[]; heading: string }) {
   return (
@@ -40,6 +41,7 @@ export function ServiceGroup({ items, heading }: { items: Service[]; heading: st
                     priority={index === 0}
                     sizes="(max-width: 767px) 88vw, 58vw"
                     className="object-cover"
+                    {...blurFor(service.image)}
                   />
                 </div>
               </FluidSpan>

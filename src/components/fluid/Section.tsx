@@ -2,6 +2,7 @@ import Image from 'next/image';
 import type { CSSProperties, ReactNode } from 'react';
 
 import { cn } from '@/lib/cn';
+import { blurFor } from '@/lib/blur';
 
 export type SectionHeight = 'compact' | 'small' | 'medium' | 'large' | 'hero' | 'custom';
 export type SectionTheme = 'white' | 'tint' | 'dark' | 'black';
@@ -81,6 +82,7 @@ export function Section({
             sizes="(max-width: 767px) 260vw, 100vw"
             className="object-cover"
             style={{ objectPosition: background.position ?? '50% 50%' }}
+            {...blurFor(background.src)}
           />
           <div
             aria-hidden

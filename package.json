@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "assets:placeholders": "node scripts/make-placeholders.mjs",
-    "assets:photos": "node scripts/fetch-photos.mjs"
+    "assets:photos": "node scripts/fetch-photos.mjs",
+    "assets:blur": "node scripts/make-blur.mjs"
   },
   "dependencies": {
     "next": "^15.5.24",

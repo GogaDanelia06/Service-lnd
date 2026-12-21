@@ -13,6 +13,7 @@ import { isLocale } from '@/i18n/config';
 import { TEAM_SPANS } from '@/lib/team-layout';
 import { sizesForColumn } from '@/lib/fluid';
 import { mtavruli } from '@/lib/mtavruli';
+import { blurFor } from '@/lib/blur';
 
 export async function generateMetadata({
   params,
@@ -66,6 +67,7 @@ export default async function OurTeamPage({ params }: { params: Promise<{ locale
                         sizes={sizesForColumn(span)}
                         className="object-cover"
                         priority={index === 0}
+                        {...blurFor(member.portrait)}
                       />
                     </div>
                     <div className="prose-utica mt-6">

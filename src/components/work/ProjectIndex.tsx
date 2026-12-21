@@ -4,6 +4,7 @@ import Link from 'next/link';
 import type { Project } from '@/content/types';
 import { localePath, type Locale } from '@/i18n/config';
 import { mtavruli } from '@/lib/mtavruli';
+import { blurFor } from '@/lib/blur';
 
 export function ProjectIndex({ locale, projects }: { locale: Locale; projects: Project[] }) {
   return (
@@ -19,6 +20,7 @@ export function ProjectIndex({ locale, projects }: { locale: Locale; projects: P
                 sizes="(max-width: 767px) 88vw, 46vw"
                 priority={index < 2}
                 className="object-cover"
+                {...blurFor(project.thumbnail)}
               />
             </div>
             <h4 className="mt-[0.9em]">{mtavruli(project.title)}</h4>

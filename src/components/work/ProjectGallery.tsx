@@ -7,6 +7,7 @@ import { Section } from '@/components/fluid/Section';
 import { GalleryArrow } from '@/components/work/GalleryArrow';
 import { Lightbox, type GalleryLabels } from '@/components/work/Lightbox';
 import type { ProjectImage } from '@/content/types';
+import { blurFor } from '@/lib/blur';
 
 export function ProjectGallery({
   images,
@@ -55,6 +56,7 @@ export function ProjectGallery({
                   fill
                   sizes="(max-width: 767px) 84vw, 46vw"
                   className="object-cover"
+                  {...blurFor(image.src)}
                 />
               </button>
             </li>

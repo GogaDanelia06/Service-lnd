@@ -7,6 +7,7 @@ import { createPortal } from 'react-dom';
 import { GalleryArrow } from '@/components/work/GalleryArrow';
 import type { ProjectImage } from '@/content/types';
 import { useModalPanel } from '@/lib/useModalPanel';
+import { blurFor } from '@/lib/blur';
 
 export type GalleryLabels = {
   open: string;
@@ -73,6 +74,7 @@ export function Lightbox({
           sizes="92vw"
           priority
           className="object-contain"
+          {...blurFor(image.src)}
         />
       </figure>
 
