@@ -20,7 +20,7 @@ export async function generateMetadata({
   return {
     title: workPage.heading,
     description: site.description,
-    alternates: { canonical: `/${locale}/work` },
+    alternates: { canonical: '/work' },
   };
 }
 
@@ -44,16 +44,11 @@ export default async function WorkIndexPage({ params }: { params: Promise<{ loca
 
       <Section height="medium" theme="white">
         <div className="py-[3.3vmax]">
-          <ProjectIndex locale={locale} projects={projects} />
+          <ProjectIndex projects={projects} />
         </div>
       </Section>
 
-      <CtaSection
-        locale={locale}
-        heading={home.cta.heading}
-        body={home.cta.body}
-        action={home.cta.action}
-      />
+      <CtaSection heading={home.cta.heading} body={home.cta.body} action={home.cta.action} />
     </>
   );
 }

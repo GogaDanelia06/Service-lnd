@@ -21,7 +21,7 @@ export async function generateMetadata({
   return {
     title: ui.sections.press,
     description: site.description,
-    alternates: { canonical: `/${locale}/press` },
+    alternates: { canonical: '/press' },
   };
 }
 
@@ -57,7 +57,6 @@ export default async function PressPage({ params }: { params: Promise<{ locale: 
       </Section>
 
       <CtaImageSection
-        locale={locale}
         heading={press.cta.heading}
         action={press.cta.action}
         image={press.cta.image}

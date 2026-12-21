@@ -26,7 +26,7 @@ export async function generateMetadata({
   return {
     title: ui.sections.team,
     description: site.description,
-    alternates: { canonical: `/${locale}/our-team` },
+    alternates: { canonical: '/our-team' },
   };
 }
 

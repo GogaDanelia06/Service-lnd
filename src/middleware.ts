@@ -1,29 +1,32 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
-import { defaultLocale, isLocale, locales } from '@/i18n/config';
+import { defaultLocale, isLocale, stripLocale } from '@/i18n/config';
 
-const PUBLIC_FILE = /\.(.*)$/;
+const LOCALE_COOKIE = 'locale';
+const ONE_YEAR = 60 * 60 * 24 * 365;
 
 export function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const url = request.nextUrl.clone();
+  const { pathname } = url;
+  const prefix = pathname.split('/')[1] ?? '';
 
-  if (pathname.startsWith('/_next') || pathname.startsWith('/api') || PUBLIC_FILE.test(pathname)) {
-    return NextResponse.next();
+  // The language switch and old links use /ka/... and /en/...: remember the
+  // language, then continue at the address without it.
+  if (isLocale(prefix)) {
+    url.pathname = stripLocale(pathname);
+    const response = NextResponse.redirect(url, 308);
+    response.cookies.set(LOCALE_COOKIE, prefix, { path: '/', maxAge: ONE_YEAR, sameSite: 'lax' });
+    // A cached redirect would skip this code, and the language would not change.
+    response.headers.set('Cache-Control', 'no-store');
+    return response;
   }
 
-  const first = pathname.split('/')[1] ?? '';
-  if (isLocale(first)) return NextResponse.next();
-
-  const cookie = request.cookies.get('locale')?.value ?? '';
-  const locale = isLocale(cookie) ? cookie : defaultLocale;
-
-  const url = request.nextUrl.clone();
+  const saved = request.cookies.get(LOCALE_COOKIE)?.value ?? '';
+  const locale = isLocale(saved) ? saved : defaultLocale;
   url.pathname = `/${locale}${pathname === '/' ? '' : pathname}`;
-  return NextResponse.redirect(url);
+  return NextResponse.rewrite(url);
 }
 
 export const config = {
   matcher: ['/((?!_next|api|.*\\..*).*)'],
 };
-
-export { locales };

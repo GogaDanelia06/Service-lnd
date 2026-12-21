@@ -1,15 +1,12 @@
 import Link from 'next/link';
 
 import type { NavItem } from '@/content';
-import { localePath, type Locale } from '@/i18n/config';
 
 export function NavDropdown({
-  locale,
   items,
   pathname,
   onNavigate,
 }: {
-  locale: Locale;
   items: NavItem[];
   pathname: string;
   onNavigate: () => void;
@@ -18,13 +15,12 @@ export function NavDropdown({
     <div data-theme="white" className="nav-dropdown absolute left-0 top-full z-20">
       <ul className="nav-dropdown__panel">
         {items.map((item) => {
-          const target = localePath(locale, item.href);
-          const active = pathname === target || pathname.startsWith(`${target}/`);
+          const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
 
           return (
             <li key={item.href}>
               <Link
-                href={target}
+                href={item.href}
                 aria-current={active ? 'page' : undefined}
                 data-active={active}
                 onClick={onNavigate}

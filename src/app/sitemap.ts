@@ -1,29 +1,29 @@
 import type { MetadataRoute } from 'next';
 
 import { getContent, shared } from '@/content';
-import { locales } from '@/i18n/config';
+import { defaultLocale } from '@/i18n/config';
 
 const ROUTES = ['', '/about', '/services', '/work', '/our-team', '/press', '/contact'];
 
+// Both languages share one address, so each page is listed once.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return locales.flatMap((locale) => [
+  const { legal, projects } = getContent(defaultLocale);
+
+  return [
     ...ROUTES.map((route) => ({
-      url: `${shared.url}/${locale}${route}`,
+      url: `${shared.url}${route}`,
       changeFrequency: 'monthly' as const,
       priority: route === '' ? 1 : 0.8,
-      alternates: {
-        languages: Object.fromEntries(locales.map((alt) => [alt, `${shared.url}/${alt}${route}`])),
-      },
     })),
-    ...getContent(locale).legal.map((page) => ({
-      url: `${shared.url}/${locale}/legal/${page.slug}`,
+    ...legal.map((page) => ({
+      url: `${shared.url}/legal/${page.slug}`,
       changeFrequency: 'yearly' as const,
       priority: 0.3,
     })),
-    ...getContent(locale).projects.map((project) => ({
-      url: `${shared.url}/${locale}/work/${project.slug}`,
+    ...projects.map((project) => ({
+      url: `${shared.url}/work/${project.slug}`,
       changeFrequency: 'yearly' as const,
       priority: 0.6,
     })),
-  ]);
+  ];
 }

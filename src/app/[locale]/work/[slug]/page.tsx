@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title: project.title,
     description: project.summary,
-    alternates: { canonical: `/${locale}/work/${project.slug}` },
+    alternates: { canonical: `/work/${project.slug}` },
     openGraph: {
       title: `${project.title} — ${getContent(locale).site.name}`,
       description: project.summary,
@@ -52,7 +52,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
       <ProjectSpec project={project} labels={ui.spec} />
       <ProjectGallery images={project.gallery} labels={ui.gallery} />
 
-      {next ? <NextProject locale={locale} project={next} label={ui.nextProject} /> : null}
+      {next ? <NextProject project={next} label={ui.nextProject} /> : null}
     </>
   );
 }

@@ -26,8 +26,9 @@
   --logo-size: calc(2rem + 1 * var(--type-step));
   --logo-scale: 2.67;
   --logo-height: calc(var(--logo-size) * var(--logo-scale));
-  /* The logo file has its own blank space above and below, so it needs no padding. */
-  --header-height: var(--logo-height);
+  /* As tall as the home photo's sky, from its top edge down to the roof (15.25% of its
+     height), so the header sits mid-sky there and does not move between pages. */
+  --header-height: max(9.53vw, 15.25svh);
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --reveal-distance: 14px;

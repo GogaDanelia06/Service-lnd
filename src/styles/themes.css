@@ -38,12 +38,6 @@
   --btn-fg: var(--color-ink);
 }
 
-/* The home photo's sky, from its top edge down to the roof (15.25% of its height):
-   as tall as that, the header centres its content in the sky on every screen. */
-body:has(main > section[data-hero-media]:first-of-type) {
-  --header-height: max(9.53vw, 15.25svh);
-}
-
 /* White over the home photo, but not while the white mobile menu is open. */
 body:has(main > section[data-hero-media]:first-of-type)
   header[data-theme='white']:not(:has([aria-expanded='true'])) {

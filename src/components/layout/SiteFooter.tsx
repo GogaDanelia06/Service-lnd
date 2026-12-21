@@ -4,9 +4,8 @@ import { FooterLinks } from '@/components/layout/FooterLinks';
 import { LogoVertical } from '@/components/layout/LogoVertical';
 import { SocialIcon } from '@/components/layout/SocialIcon';
 import { shared, type Content } from '@/content';
-import type { Locale } from '@/i18n/config';
 
-export function SiteFooter({ locale, content }: { locale: Locale; content: Content }) {
+export function SiteFooter({ content }: { content: Content }) {
   const { site, ui, nav, legal } = content;
   const legalLinks = legal.map((page) => ({ label: page.label, href: `/legal/${page.slug}` }));
   const siteMap = nav.flatMap((item) => [item, ...(item.children ?? [])]);
@@ -23,11 +22,11 @@ export function SiteFooter({ locale, content }: { locale: Locale; content: Conte
           </FluidSpan>
 
           <FluidSpan span={{ desktop: [8, 14], mobile: [2, 10] }}>
-            <FooterLinks locale={locale} items={siteMap} label={ui.nav.footer} />
+            <FooterLinks items={siteMap} label={ui.nav.footer} />
           </FluidSpan>
 
           <FluidSpan span={{ desktop: [14, 20], mobile: [2, 10] }}>
-            <FooterLinks locale={locale} items={legalLinks} label={ui.sections.legal} />
+            <FooterLinks items={legalLinks} label={ui.sections.legal} />
           </FluidSpan>
 
           <FluidSpan span={{ desktop: [20, 26], mobile: [2, 10] }}>

@@ -1,13 +1,11 @@
 import { FluidGrid, FluidSpan } from '@/components/fluid/FluidGrid';
 import { Section, SectionContent } from '@/components/fluid/Section';
 import { ButtonLink } from '@/components/ui/Button';
-import { localePath, type Locale } from '@/i18n/config';
 import { mtavruli } from '@/lib/mtavruli';
 
 type Action = { label: string; href: string };
 
 export function CtaImageSection({
-  locale,
   heading,
   body,
   action,
@@ -15,7 +13,6 @@ export function CtaImageSection({
   alt = '',
   theme = 'dark',
 }: {
-  locale: Locale;
   heading: string;
   body?: string;
   action: Action;
@@ -38,7 +35,7 @@ export function CtaImageSection({
           </FluidSpan>
 
           <FluidSpan span={{ desktop: [2, 6], mobile: [2, 6] }}>
-            <ButtonLink href={localePath(locale, action.href)} className="btn-stretch btn-reverse">
+            <ButtonLink href={action.href} className="btn-stretch btn-reverse">
               {action.label}
             </ButtonLink>
           </FluidSpan>

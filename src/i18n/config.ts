@@ -32,16 +32,11 @@ export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
 }
 
-export function localePath(locale: Locale, href: string): string {
-  if (href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:')) {
-    return href;
-  }
-  return href === '/' ? `/${locale}` : `/${locale}${href}`;
-}
-
-export function swapLocale(pathname: string, next: Locale): string {
-  const segments = pathname.split('/').filter(Boolean);
-  if (segments.length && isLocale(segments[0]!)) segments[0] = next;
-  else segments.unshift(next);
-  return `/${segments.join('/')}`;
+/**
+ * The address as visitors see it. Pages live under /ka and /en internally, so while
+ * they are prerendered the pathname still carries the prefix the browser never shows.
+ */
+export function stripLocale(pathname: string): string {
+  const [, first = '', ...rest] = pathname.split('/');
+  return isLocale(first) ? `/${rest.join('/')}` : pathname;
 }

@@ -52,11 +52,11 @@ The site ships in **English** and **Georgian**, both statically prerendered.
 
 | | |
 |---|---|
-| Routes | `/en/...` and `/ka/...` — every page exists in both |
-| Default | `/` redirects via `src/middleware.ts` |
-| Detection | `locale` cookie, then `Accept-Language`, then `en` |
-| Switching | One label, not two. `/en` shows **ENG**, `/ka` shows **ქარ**; clicking goes to the other language and preserves the page — `/ka/work/project-two` → `/en/work/project-two`. The visible text is the *current* language, so `aria-label` carries the action ("Language: ქართული") since the label alone does not say where the link goes. |
-| SEO | Per-locale `<html lang>`, canonical, `hreflang` alternates, both locales in `sitemap.xml` |
+| Routes | `/about`, `/work/...` — one address for both languages. The pages are built under `/ka` and `/en` internally |
+| Default | Georgian. `src/middleware.ts` serves the page in the visitor's language without changing the address |
+| Detection | `locale` cookie, then `ka` |
+| Switching | One label naming the other language: **ENG** on Georgian pages, **GEO** on English ones. It links to `/en/<page>` or `/ka/<page>`; the middleware stores the choice and returns the visitor to `/<page>`. Such a link also works for sharing one language on purpose |
+| SEO | Per-locale `<html lang>`, one canonical per page. Search engines send no cookie, so they index the Georgian version only |
 
 Copy lives in `src/content/en/` and `src/content/ka/` as parallel modules;
 `getContent(locale)` returns one merged dictionary. Adding a third language

@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { locale, slug } = await params;
   const page = getPage(locale, slug);
   if (!page) return {};
-  return { title: page.title, alternates: { canonical: `/${locale}/legal/${slug}` } };
+  return { title: page.title, alternates: { canonical: `/legal/${slug}` } };
 }
 
 export default async function LegalPage({ params }: { params: Promise<Params> }) {
@@ -44,9 +44,7 @@ export default async function LegalPage({ params }: { params: Promise<Params> })
             <FluidSpan span={{ desktop: [6, 22], mobile: [2, 10] }} className="prose-utica">
               {page.body.map((block, index) => (
                 <section key={block.heading ?? index} className="mt-[2.4em] first:mt-0">
-                  {block.heading ? (
-                    <h2 className="[--fs:1.4]">{mtavruli(block.heading)}</h2>
-                  ) : null}
+                  {block.heading ? <h2 className="[--fs:1.4]">{mtavruli(block.heading)}</h2> : null}
                   {block.paragraphs?.map((paragraph) => (
                     <p key={paragraph.slice(0, 32)}>{paragraph}</p>
                   ))}

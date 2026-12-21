@@ -2,7 +2,7 @@ import { FluidGrid, FluidSpan } from '@/components/fluid/FluidGrid';
 import { Section, SectionContent } from '@/components/fluid/Section';
 import { ButtonLink } from '@/components/ui/Button';
 import { getContent } from '@/content';
-import { defaultLocale, localePath } from '@/i18n/config';
+import { defaultLocale } from '@/i18n/config';
 import { mtavruli } from '@/lib/mtavruli';
 
 export default function NotFound() {
@@ -16,7 +16,7 @@ export default function NotFound() {
             <h1 className="display">{mtavruli(ui.notFound)}</h1>
             <p className="mt-[0.8em] text-[var(--muted)]">{ui.notFoundBody}</p>
             <div className="mt-[2em]">
-              <ButtonLink href={localePath(defaultLocale, '/')}>{ui.backToWork}</ButtonLink>
+              <ButtonLink href="/">{ui.backToWork}</ButtonLink>
             </div>
           </FluidSpan>
         </FluidGrid>

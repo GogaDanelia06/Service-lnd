@@ -32,13 +32,10 @@ export async function generateMetadata({
       siteName: site.name,
       title: `${site.name} — ${site.tagline}`,
       description: site.description,
-      url: `${shared.url}/${locale}`,
+      url: shared.url,
     },
     twitter: { card: 'summary_large_image' },
-    alternates: {
-      canonical: `/${locale}`,
-      languages: Object.fromEntries(locales.map((l) => [htmlLang[l], `/${l}`])),
-    },
+    alternates: { canonical: '/' },
   };
 }
 
@@ -60,7 +57,7 @@ export default async function LocaleLayout({
     '@type': 'ArchitecturalService',
     name: content.site.name,
     description: content.site.description,
-    url: `${shared.url}/${locale}`,
+    url: shared.url,
     telephone: shared.phone,
     email: shared.email,
     address: {
@@ -86,7 +83,7 @@ export default async function LocaleLayout({
           socials={shared.socials}
         />
         <main id="main">{children}</main>
-        <SiteFooter locale={locale} content={content} />
+        <SiteFooter content={content} />
 
         <script
           type="application/ld+json"

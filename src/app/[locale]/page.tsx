@@ -49,16 +49,11 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
 
       <Section height="medium" theme="white">
         <div className="py-[3.3vmax]">
-          <ProjectIndex locale={locale} projects={projects} />
+          <ProjectIndex projects={projects} />
         </div>
       </Section>
 
-      <CtaSection
-        locale={locale}
-        heading={home.cta.heading}
-        body={home.cta.body}
-        action={home.cta.action}
-      />
+      <CtaSection heading={home.cta.heading} body={home.cta.body} action={home.cta.action} />
     </>
   );
 }

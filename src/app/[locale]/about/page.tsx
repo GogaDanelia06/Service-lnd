@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 
 import { FluidGrid, FluidSpan } from '@/components/fluid/FluidGrid';
 import { Section, SectionContent } from '@/components/fluid/Section';
-import { CtaImageSection } from '@/components/sections/CtaImageSection';
+import { PhotoCtaSection } from '@/components/sections/PhotoCtaSection';
 import { getContent } from '@/content';
 import { isLocale } from '@/i18n/config';
 import { mtavruli } from '@/lib/mtavruli';
@@ -19,7 +19,7 @@ export async function generateMetadata({
   return {
     title: ui.sections.about,
     description: about.body[0],
-    alternates: { canonical: `/${locale}/about` },
+    alternates: { canonical: '/about' },
   };
 }
 
@@ -46,8 +46,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </SectionContent>
       </Section>
 
-      <CtaImageSection
-        locale={locale}
+      <PhotoCtaSection
         heading={about.cta.heading}
         body={about.cta.body}
         action={about.cta.action}

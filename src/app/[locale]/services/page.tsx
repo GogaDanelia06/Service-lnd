@@ -19,7 +19,7 @@ export async function generateMetadata({
   return {
     title: services.heading,
     description: site.description,
-    alternates: { canonical: `/${locale}/services` },
+    alternates: { canonical: '/services' },
   };
 }
 
@@ -57,7 +57,6 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
       ))}
 
       <CtaSection
-        locale={locale}
         heading={home.cta.heading}
         body={services.cta.body}
         action={home.cta.action}

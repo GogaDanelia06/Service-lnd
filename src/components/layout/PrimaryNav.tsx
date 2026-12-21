@@ -5,21 +5,17 @@ import { useState } from 'react';
 
 import { NavDropdown } from '@/components/layout/NavDropdown';
 import type { NavItem } from '@/content';
-import { localePath, type Locale } from '@/i18n/config';
 
-function isActive(pathname: string, locale: Locale, href: string): boolean {
-  const target = localePath(locale, href);
-  if (href === '/') return pathname === target;
-  return pathname === target || pathname.startsWith(`${target}/`);
+function isActive(pathname: string, href: string): boolean {
+  if (href === '/') return pathname === href;
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export function PrimaryNav({
-  locale,
   nav,
   label,
   pathname,
 }: {
-  locale: Locale;
   nav: NavItem[];
   label: string;
   pathname: string;
@@ -30,7 +26,7 @@ export function PrimaryNav({
     <nav aria-label={label} className="col-start-1 max-[1130px]:hidden">
       <ul className="flex items-center gap-[17px] text-[length:var(--header-text)] font-semibold">
         {nav.map((item) => {
-          const active = isActive(pathname, locale, item.href);
+          const active = isActive(pathname, item.href);
           const children = item.children ?? [];
 
           return (
@@ -41,7 +37,7 @@ export function PrimaryNav({
               className={children.length > 0 ? 'nav-has-dropdown relative' : undefined}
             >
               <Link
-                href={localePath(locale, item.href)}
+                href={item.href}
                 aria-current={active ? 'page' : undefined}
                 className="inline-block py-[1.6px] whitespace-nowrap transition-opacity hover:opacity-70"
               >
@@ -50,7 +46,6 @@ export function PrimaryNav({
 
               {children.length > 0 ? (
                 <NavDropdown
-                  locale={locale}
                   items={children}
                   pathname={pathname}
                   onNavigate={() => setDismissed(item.href)}

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 
 import { LocaleSwitch } from '@/components/layout/LocaleSwitch';
 import type { NavItem } from '@/content';
-import { localePath, type Locale } from '@/i18n/config';
+import type { Locale } from '@/i18n/config';
 import { mtavruli } from '@/lib/mtavruli';
 import { useModalPanel } from '@/lib/useModalPanel';
 
@@ -87,8 +87,8 @@ export function MobileNav({
             {items.map((item) => (
               <li key={item.href} className="border-b border-[var(--rule)]">
                 <Link
-                  href={localePath(locale, item.href)}
-                  aria-current={pathname === localePath(locale, item.href) ? 'page' : undefined}
+                  href={item.href}
+                  aria-current={pathname === item.href ? 'page' : undefined}
                   className="flex items-baseline gap-4 py-[0.55em] [@media(max-height:500px)]:py-[0.35em]"
                 >
                   <span className="display text-[length:calc(2.2rem+1.2*var(--type-step))] [@media(max-height:500px)]:text-[1.6rem]">

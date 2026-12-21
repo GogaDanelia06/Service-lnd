@@ -20,7 +20,7 @@ export async function generateMetadata({
   return {
     title: ui.sections.contact,
     description: contact.body,
-    alternates: { canonical: `/${locale}/contact` },
+    alternates: { canonical: '/contact' },
   };
 }
 

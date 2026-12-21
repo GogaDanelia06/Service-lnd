@@ -9,7 +9,7 @@ import { MobileNav } from '@/components/layout/MobileNav';
 import { PrimaryNav } from '@/components/layout/PrimaryNav';
 import { SocialIcon } from '@/components/layout/SocialIcon';
 import type { NavItem } from '@/content';
-import { localePath, type Locale } from '@/i18n/config';
+import { stripLocale, type Locale } from '@/i18n/config';
 
 type Social = { label: string; href: string };
 
@@ -32,7 +32,7 @@ export function SiteHeader({
   };
   socials?: Social[];
 }) {
-  const pathname = usePathname();
+  const pathname = stripLocale(usePathname());
   const linked = socials.filter((item) => item.href);
 
   return (
@@ -41,10 +41,10 @@ export function SiteHeader({
       className="absolute inset-x-0 top-0 z-10 flex h-[var(--header-height)] items-center text-[var(--fg)]"
     >
       <div className="site-pad grid w-full grid-cols-[1fr_auto_1fr] items-center gap-6">
-        <PrimaryNav locale={locale} nav={nav} label={ui.nav.primary} pathname={pathname} />
+        <PrimaryNav nav={nav} label={ui.nav.primary} pathname={pathname} />
 
         <Link
-          href={localePath(locale, '/')}
+          href="/"
           aria-label={`${site.name} — ${ui.home}`}
           className="col-start-2 relative z-30 flex items-center"
         >
