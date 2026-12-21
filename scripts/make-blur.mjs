@@ -1,6 +1,3 @@
-// Generates the tiny blurred previews that stand in for a photo while it loads.
-// Run after adding or replacing anything in public/images:
-//   pnpm assets:blur
 import { readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';

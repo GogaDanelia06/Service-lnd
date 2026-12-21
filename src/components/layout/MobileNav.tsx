@@ -35,8 +35,6 @@ export function MobileNav({
     setOpen(false);
   }, [pathname]);
 
-  // Any link click closes the menu, including links to the page already open
-  // (the pathname effect above only fires when the route changes).
   useEffect(() => {
     if (!open) return;
     const onClick = (event: MouseEvent) => {

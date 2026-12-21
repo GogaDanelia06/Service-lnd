@@ -72,5 +72,7 @@ const items: Service[] = [
 export const services = {
   heading: 'Services',
   items,
-  cta: { body: 'Our project manager is ready to answer your questions and give you the full picture. We look at every project individually so that we can choose an approach focused on the result. The aim is to plan each initiative properly and carry it out successfully.' },
+  cta: {
+    body: 'Our project manager is ready to answer your questions and give you the full picture. We look at every project individually so that we can choose an approach focused on the result. The aim is to plan each initiative properly and carry it out successfully.',
+  },
 };

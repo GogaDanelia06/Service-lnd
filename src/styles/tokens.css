@@ -1,6 +1,10 @@
 @theme {
-  --font-heading: var(--font-poppins), 'Poppins', var(--font-georgian), 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-body: var(--font-poppins), 'Poppins', var(--font-georgian), 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-heading:
+    var(--font-poppins), 'Poppins', var(--font-georgian), 'Helvetica Neue', Helvetica, Arial,
+    sans-serif;
+  --font-body:
+    var(--font-poppins), 'Poppins', var(--font-georgian), 'Helvetica Neue', Helvetica, Arial,
+    sans-serif;
 
   --color-paper: #ffffff;
   --color-ink: #000000;
@@ -26,8 +30,6 @@
   --logo-size: calc(2rem + 1 * var(--type-step));
   --logo-scale: 2.67;
   --logo-height: calc(var(--logo-size) * var(--logo-scale));
-  /* As tall as the home photo's sky, from its top edge down to the roof (15.25% of its
-     height), so the header sits mid-sky there and does not move between pages. */
   --header-height: max(9.53vw, 15.25svh);
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);

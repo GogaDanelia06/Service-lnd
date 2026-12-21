@@ -4,6 +4,7 @@ import { composeMessage } from './message';
 import type { ContactInput } from './schema';
 
 const RESEND_ENDPOINT = 'https://api.resend.com/emails';
+const TIMEOUT_MS = 10_000;
 
 async function viaSmtp(input: ContactInput): Promise<boolean> {
   const host = process.env.SMTP_HOST;
@@ -17,7 +18,14 @@ async function viaSmtp(input: ContactInput): Promise<boolean> {
     host,
     port,
     secure: port === 465,
+    requireTLS: true,
+    tls: { minVersion: 'TLSv1.2' },
     auth: { user, pass },
+    connectionTimeout: TIMEOUT_MS,
+    greetingTimeout: TIMEOUT_MS,
+    socketTimeout: TIMEOUT_MS,
+    disableFileAccess: true,
+    disableUrlAccess: true,
   });
 
   const { subject, text, replyTo } = composeMessage(input);
@@ -49,10 +57,11 @@ async function viaResend(input: ContactInput): Promise<boolean> {
       subject,
       text,
     }),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
   });
 
   if (!response.ok) {
-    throw new Error(`Resend responded ${response.status}: ${await response.text()}`);
+    throw new Error(`Resend responded ${response.status}`);
   }
   return true;
 }
@@ -65,6 +74,7 @@ async function viaWebhook(input: ContactInput): Promise<boolean> {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(input),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
   });
 
   if (!response.ok) throw new Error(`Webhook responded ${response.status}`);

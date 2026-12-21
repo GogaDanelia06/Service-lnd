@@ -14,10 +14,6 @@
     }
   }
 
-  .service-title {
-    scroll-margin-top: 6vmax;
-  }
-
   .service-figure {
     position: relative;
     overflow: hidden;

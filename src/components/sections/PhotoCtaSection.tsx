@@ -4,10 +4,6 @@ import { ButtonLink } from '@/components/ui/Button';
 import { blurFor } from '@/lib/blur';
 import { mtavruli } from '@/lib/mtavruli';
 
-/**
- * A 16:10 photo shown whole, with one row of text on its bottom edge. Narrower
- * screens have no room for that row, so the photo fades into the text below it.
- */
 export function PhotoCtaSection({
   heading,
   body,

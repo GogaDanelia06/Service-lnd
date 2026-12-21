@@ -1,13 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import {
-  areaStyle,
-  desktopWidthFraction,
-  FE_COLUMNS,
-  sizesForArea,
-  toGridArea,
-  type FluidArea,
-} from './fluid';
+import { areaStyle, toGridArea } from './fluid';
 
 describe('toGridArea', () => {
   it('serialises Fluid Engine line numbers', () => {
@@ -43,27 +36,5 @@ describe('areaStyle', () => {
 
   it('rejects inverted rows', () => {
     expect(() => areaStyle({ desktop: [5, 2, 5, 8] }, 'test')).toThrow(/invalid rows/);
-  });
-});
-
-describe('desktopWidthFraction', () => {
-  it('matches the reference layout: the hero spans 18 of 24 columns', () => {
-    expect(desktopWidthFraction([1, 2, 6, 20])).toBeCloseTo(18 / FE_COLUMNS.desktop);
-  });
-
-  it('a half-width block reads as 0.5', () => {
-    expect(desktopWidthFraction([1, 2, 7, 14])).toBe(0.5);
-  });
-});
-
-describe('sizesForArea', () => {
-  it('never asks for more pixels than the block can show', () => {
-    const half: FluidArea = { desktop: [1, 2, 7, 14], mobile: [1, 2, 8, 10] };
-    expect(sizesForArea(half)).toBe('(max-width: 767px) 88vw, 46vw');
-  });
-
-  it('caps at the viewport width', () => {
-    const full: FluidArea = { desktop: [1, 2, 3, 26], mobile: [1, 2, 3, 10] };
-    expect(sizesForArea(full)).toBe('(max-width: 767px) 88vw, 92vw');
   });
 });

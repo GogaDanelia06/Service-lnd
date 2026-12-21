@@ -27,9 +27,7 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
           priority: true,
         }}
       >
-        {/* The photo can be taller than the screen; keep the headline in view. */}
         <SectionContent className="site-pad !sticky bottom-0 self-end">
-          {/* On the right; the 2.1vw cap keeps it clear of the armchair in the photo. */}
           <h1 className="display text-right whitespace-nowrap text-[var(--color-paper)] [--fs:1.9] [text-shadow:0_1px_10px_rgb(0_0_0/0.5)] max-fe:mb-[calc(var(--site-gutter)-3.4vmax-0.2em)] max-fe:portrait:text-[3.7vw] landscape:text-[min(2.1vw,calc(1.9rem+0.9*var(--type-step)))]">
             {mtavruli(home.hero.headline)}
           </h1>

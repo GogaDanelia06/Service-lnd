@@ -48,11 +48,7 @@ export function Field({
       onBlur?.(name, e.currentTarget.value),
     onInput: (e: React.FormEvent<HTMLInputElement | HTMLTextAreaElement>) =>
       onInput?.(name, e.currentTarget.value),
-    className: cn(
-      FIELD,
-      rows && 'resize-y leading-[1.7]',
-      error && 'border-[var(--alert)]',
-    ),
+    className: cn(FIELD, rows && 'resize-y leading-[1.7]', error && 'border-[var(--alert)]'),
   };
 
   return (

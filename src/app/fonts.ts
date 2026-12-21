@@ -1,8 +1,5 @@
 import localFont from 'next/font/local';
 
-// Kept in the repo rather than fetched by next/font/google, so a build never
-// depends on Google Fonts answering. Both families are under the SIL Open Font
-// License. Poppins holds the latin subset, Noto Sans Georgian the georgian one.
 const poppins = localFont({
   src: [
     { path: './_fonts/poppins-300.woff2', weight: '300' },

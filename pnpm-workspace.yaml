@@ -1,3 +1,12 @@
 allowBuilds:
-  esbuild: set this to true or false
-  unrs-resolver: set this to true or false
+  esbuild: false
+  unrs-resolver: false
+overrides:
+  postcss: ^8.5.23
+  source-map-js: ^1.2.2
+  vite: ^7.3.8
+  cross-spawn: ^7.1.1
+  semver@6: ^6.3.2
+  semver@7: ^7.8.6
+  minimatch@9: ^11.0.8
+  minimatch@10: ^11.0.8

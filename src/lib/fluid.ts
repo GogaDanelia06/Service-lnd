@@ -72,16 +72,3 @@ export function areaStyle(area: FluidArea, label = 'fluid block'): React.CSSProp
     '--area-mobile': toGridArea(mobile),
   } as React.CSSProperties;
 }
-
-export function desktopWidthFraction(area: GridArea): number {
-  const [, colStart, , colEnd] = area;
-  return (colEnd - colStart) / FE_COLUMNS.desktop;
-}
-
-export function sizesForArea(area: FluidArea): string {
-  const desktopVw = Math.min(100, Math.ceil(desktopWidthFraction(area.desktop) * 92));
-  const mobileVw = area.mobile
-    ? Math.min(100, Math.ceil(((area.mobile[3] - area.mobile[1]) / FE_COLUMNS.mobile) * 88))
-    : 88;
-  return `(max-width: 767px) ${mobileVw}vw, ${desktopVw}vw`;
-}

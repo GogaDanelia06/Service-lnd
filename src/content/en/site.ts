@@ -93,6 +93,7 @@ export const ui = {
     thanks: 'Thank you — we’ll be in touch shortly.',
     checkFields: 'Please check the highlighted fields.',
     deliveryFailed: 'Something went wrong sending that. Please email us directly.',
+    tooMany: 'Too many messages in a short time. Please try again in a few minutes.',
     errors: {
       firstName: 'Required',
       lastName: 'Required',

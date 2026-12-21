@@ -10,13 +10,16 @@ export function middleware(request: NextRequest) {
   const { pathname } = url;
   const prefix = pathname.split('/')[1] ?? '';
 
-  // The language switch and old links use /ka/... and /en/...: remember the
-  // language, then continue at the address without it.
   if (isLocale(prefix)) {
     url.pathname = stripLocale(pathname);
     const response = NextResponse.redirect(url, 308);
-    response.cookies.set(LOCALE_COOKIE, prefix, { path: '/', maxAge: ONE_YEAR, sameSite: 'lax' });
-    // A cached redirect would skip this code, and the language would not change.
+    response.cookies.set(LOCALE_COOKIE, prefix, {
+      path: '/',
+      maxAge: ONE_YEAR,
+      sameSite: 'lax',
+      httpOnly: true,
+      secure: url.protocol === 'https:',
+    });
     response.headers.set('Cache-Control', 'no-store');
     return response;
   }

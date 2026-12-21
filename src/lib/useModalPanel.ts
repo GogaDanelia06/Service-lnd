@@ -14,8 +14,6 @@ export function useModalPanel({
   open: boolean;
   panelRef: RefObject<HTMLElement | null>;
   onClose: () => void;
-  /** Focus the panel itself (needs tabIndex={-1}) instead of its first control, so
-   * browsers that ring programmatic focus don't draw an outline on open. */
   focusPanel?: boolean;
 }) {
   useEffect(() => {

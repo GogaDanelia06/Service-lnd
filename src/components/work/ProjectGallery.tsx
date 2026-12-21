@@ -61,8 +61,6 @@ export function ProjectGallery({
                   fill
                   sizes="(max-width: 767px) 84vw, 46vw"
                   quality={65}
-                  // Lazy slides only start downloading once the arrow is
-                  // pressed, so fetch them all up front, visible ones first.
                   loading="eager"
                   fetchPriority={index < 2 ? 'high' : 'low'}
                   className="object-cover"

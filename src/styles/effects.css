@@ -14,7 +14,6 @@
     transform: none;
   }
 
-  
   .split-word {
     display: inline-block;
     overflow: hidden;
@@ -66,13 +65,5 @@
 
   .group:hover .media--fade::after {
     opacity: 0.4;
-  }
-
-  .media--zoom img {
-    transition: transform 1200ms var(--ease-out-quint);
-  }
-
-  .group:hover .media--zoom img {
-    transform: scale(1.04);
   }
 }

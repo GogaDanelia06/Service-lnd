@@ -24,6 +24,7 @@ type FormLabels = {
   thanks: string;
   checkFields: string;
   deliveryFailed: string;
+  tooMany: string;
   errors: {
     firstName: string;
     lastName: string;

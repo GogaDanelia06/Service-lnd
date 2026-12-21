@@ -12,7 +12,6 @@ const HEIGHT: Record<Exclude<SectionHeight, 'custom'>, { pad: string; minHeight:
   small: { pad: '3.3vmax', minHeight: '33vh' },
   medium: { pad: '6.6vmax', minHeight: '66vh' },
   large: { pad: '10vmax', minHeight: '100vh' },
-  // Hero photos are 16:10, so 62.5vw shows them whole on screens wider than that.
   hero: { pad: '3.4vmax', minHeight: 'max(100svh, 62.5vw)' },
 };
 
@@ -77,8 +76,6 @@ export function Section({
             alt={background.alt ?? ''}
             fill
             priority={background.priority}
-            // Portrait phones crop a full-bleed cover hard: the image is scaled to the
-            // container's height, so it needs several times the viewport width.
             sizes="(max-width: 767px) 260vw, 100vw"
             className="object-cover"
             style={{ objectPosition: background.position ?? '50% 50%' }}

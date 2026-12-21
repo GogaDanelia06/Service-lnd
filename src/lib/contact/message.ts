@@ -6,13 +6,17 @@ export type Composed = {
   replyTo: string;
 };
 
+function oneLine(value: string): string {
+  return value.replace(/[\p{Cc}\p{Zl}\p{Zp}]+/gu, ' ').trim();
+}
+
 export function composeMessage(input: ContactInput, siteName = 'Montavia'): Composed {
-  const name = `${input.firstName} ${input.lastName}`.trim();
-  const topic = input.subject?.trim() ? input.subject.trim() : 'Website enquiry';
+  const name = oneLine(`${input.firstName} ${input.lastName}`);
+  const topic = oneLine(input.subject ?? '') || 'Website enquiry';
 
   const lines = [
     `From:    ${name} <${input.email}>`,
-    `Phone:   ${input.phone.trim()}`,
+    `Phone:   ${oneLine(input.phone)}`,
     `Subject: ${topic}`,
     '',
     input.message.trim(),

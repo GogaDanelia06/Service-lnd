@@ -4,34 +4,10 @@ export const home = {
     alt: 'A modern white house with terracotta details in an open field',
     headline: 'Design · Construction · Renovation',
   },
-  bleed: {
-    image: '/images/home-bleed.jpg',
-    alt: 'A top-lit colonnade running the length of the plan',
-    caption: 'Project Three — Kutaisi',
-  },
-  practice: {
-    heading:
-      'Our practice spans environmental retrofits of existing buildings and the complete planning of new neighbourhoods.',
-    body: 'While the work is aesthetically diverse, the projects are linked by one question: what kind of relationships does this place make possible? We answer it in plan before we answer it in elevation.',
-  },
   work: {
     heading: 'Projects',
     body: 'Look through the projects we have completed — the clearest example of our experience and of what we are able to do. Montavia is not only a company; it is a system and a space shaped around you.',
   },
-  approach: [
-    {
-      title: 'Keep what stands',
-      body: 'The greenest structure is almost always the one already on site. We start every project by asking what can be kept, and we need a good reason to answer “nothing”.',
-    },
-    {
-      title: 'Design the in-between',
-      body: 'Rooms are the easy part. The corridor, the threshold, the courtyard and the stair are where a building decides who meets whom, and how often.',
-    },
-    {
-      title: 'Leave room for later',
-      body: 'A plan that fixes everything ages badly. We fix the things that are expensive to change and leave the rest to the next forty years.',
-    },
-  ],
   cta: {
     heading: 'Partnership',
     body: 'Our team is always ready for new projects and new challenges. We believe the best result rests on the right collaboration and a professional approach. We work with private clients, companies and state institutions.',
@@ -47,7 +23,6 @@ export const about = {
     'For us, experience is not simply a count of completed projects. It is the ability to anticipate every detail of the process, manage resources efficiently, resolve challenges as they arise and hold to a high standard of quality throughout. We place particular weight on transparent communication, sound planning and keeping to agreed deadlines.',
     'Our aim is to use that accumulated experience to create spaces that bring together quality, functionality and contemporary aesthetics.',
   ],
-  image: { src: '/images/about-studio.jpg', alt: 'The studio: long windows over the work tables' },
   cta: {
     heading: 'Partnership',
     body: 'Our work rests on a few principles that matter. Combining accountability with quality, we set a proper standard and keep communication effective. Holding a high standard and staying dependable on every job is what counts for us.',
@@ -68,7 +43,6 @@ export const teamPage = {
 
 export const press = {
   heading: 'Press',
-  intro: 'What people write about the work.',
   quotes: [
     {
       quote:

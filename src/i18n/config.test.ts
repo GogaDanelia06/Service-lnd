@@ -10,6 +10,8 @@ describe('stripLocale', () => {
     ['/about', '/about'],
     ['/', '/'],
     ['/kazbegi', '/kazbegi'],
+    ['/ka//example.com', '/example.com'],
+    ['/en/\\\\example.com', '/example.com'],
   ])('%s → %s', (pathname, expected) => {
     expect(stripLocale(pathname)).toBe(expected);
   });

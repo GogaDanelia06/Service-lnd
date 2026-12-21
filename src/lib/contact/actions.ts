@@ -1,9 +1,12 @@
 'use server';
 
+import { headers } from 'next/headers';
+
 import { getContent } from '@/content';
 import { defaultLocale, isLocale } from '@/i18n/config';
 
 import { deliver } from './deliver';
+import { allowSubmission } from './rate-limit';
 import { contactSchema } from './schema';
 import type { ContactField, ContactState } from './state';
 
@@ -14,6 +17,10 @@ export async function submitContact(
   const raw = formData.get('locale');
   const locale = typeof raw === 'string' && isLocale(raw) ? raw : defaultLocale;
   const t = getContent(locale).ui.form;
+
+  if (formData.get('company')) {
+    return { status: 'success', message: t.thanks };
+  }
 
   const text = (key: ContactField) => {
     const value = formData.get(key);
@@ -47,14 +54,16 @@ export async function submitContact(
     return { status: 'error', message: t.checkFields, fieldErrors, values };
   }
 
-  if (parsed.data.company) {
-    return { status: 'success', message: t.thanks };
+  const forwardedFor = (await headers()).get('x-forwarded-for');
+  const visitor = forwardedFor?.split(',')[0]?.trim() || 'unknown';
+  if (!allowSubmission(visitor)) {
+    return { status: 'error', message: t.tooMany, values };
   }
 
   try {
     await deliver(parsed.data);
   } catch (error) {
-    console.error('[contact] delivery failed', error);
+    console.error('[contact] delivery failed:', error instanceof Error ? error.message : 'unknown');
     return { status: 'error', message: t.deliveryFailed, values };
   }
 

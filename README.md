@@ -13,8 +13,8 @@ The bottom layer is why the spacing feels right. The top layer is why it no
 longer looks like a template.
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 ---
@@ -38,13 +38,12 @@ the two reveal primitives, the parallax image and the contact form.
 
 | | |
 |---|---|
-| `npm run dev` | Development server |
-| `npm run build` / `npm start` | Production build and serve |
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm run lint` | ESLint |
-| `npm test` | Vitest |
-| `npm run assets:photos` | Fetch and grade the photography (`-- --mono` for black and white) |
-| `npm run assets:placeholders` | Regenerate abstract placeholders instead |
+| `pnpm dev` | Development server |
+| `pnpm build` / `pnpm start` | Production build and serve |
+| `pnpm typecheck` | `tsc --noEmit` |
+| `pnpm lint` | ESLint |
+| `pnpm test` | Vitest |
+| `pnpm assets:blur` | Regenerate the blurred previews after changing anything in `public/images` |
 
 ## Languages
 
@@ -131,7 +130,7 @@ src/
   components/
     fluid/                 Section + FluidGrid + FluidBlock  ← layout system
     layout/                adaptive header, mobile nav, footer
-    sections/              BleedImage, CtaSection, StatRow
+    sections/              CtaSection, PhotoCtaSection, CtaImageSection
     sections/home/         Statement, Practice, WorkIntro, Approach
     ui/                    Button, Meta/SectionLabel, Reveal, SplitText, Grain
     work/                  ProjectIndex, ProjectHeader, ProjectSpec,
@@ -141,9 +140,7 @@ src/
   lib/                     fluid geometry, projects, useReveal,
                            useSectionTheme, useModalPanel, cn
 scripts/
-  fetch-photos.mjs         curated photography
-  make-placeholders.mjs    abstract fallback imagery
-  lib/                     composition helpers
+  make-blur.mjs            blurred previews for photos
 ```
 
 ---
@@ -165,7 +162,7 @@ design. Placements are asserted in development, so a coordinate transcribed
 against the wrong breakpoint's grid throws with the block's label instead of
 silently collapsing.
 
-`sizesForArea()` turns a column span into an `<Image sizes>` string, so the
+`sizesForColumn()` turns a column span into an `<Image sizes>` string, so the
 browser never downloads more pixels than the grid can show.
 
 ### Two placement primitives
@@ -413,43 +410,8 @@ where a headline breaks. This corrects it.
 
 ## Photography
 
-`public/images/*.jpg` are real photographs, fetched and graded by
-`npm run assets:photos`.
-
-They come from [Lorem Picsum](https://picsum.photos), which serves
-Unsplash-licensed images — free for commercial use, no attribution required.
-The IDs are **curated, not random**: each was reviewed on a contact sheet and
-picked for being architectural, urban or structural, then cast into a specific
-slot (a brick detail belongs in a gallery, not behind a headline).
-
-Two decisions make a mixed-source set read as one studio's portfolio:
-
-- **Per-image white balance, then one shared grade.** Each frame is
-  grey-world balanced *after* cropping, then desaturated to 74 % with a
-  slightly cool per-channel curve. That is what lets a Cambridge quad and a brutalist
-  flak tower sit on the same page while both still read as colour. The balance
-  step matters: the hero photograph shipped with a **+15 green cast** that was
-  invisible in black and white and turned the whole section olive the moment
-  colour came back. It is ±0.7 across the set now. Pass `--mono` for the
-  black-and-white treatment instead.
-
-  Two sharp traps worth knowing: `.tint()` duotones an image and destroys its
-  original hue — it is not a white-balance tool. And calling `.linear()` twice
-  on one pipeline **overwrites** rather than composes, so a correction and a
-  grade have to be separate passes.
-- **Attention-based cropping.** Sources are landscape; several slots are
-  portrait. A centre crop cuts buildings in half, so `sharp` picks the region
-  of interest instead.
-
-```bash
-npm run assets:photos           # graded colour (default)
-npm run assets:photos -- --mono # black and white
-```
-
-Swap in your own photography by dropping files over the same filenames, or
-point `src/content/*.ts` at new ones — nothing else needs to change. The
-original generated placeholders are still available via
-`npm run assets:placeholders` if you want to work without the network.
+`public/images/*.jpg` are the client's photographs. To change one, add the new
+file, point `src/content/*.ts` at it and run `pnpm assets:blur`.
 
 ## Content
 

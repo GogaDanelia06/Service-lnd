@@ -5,7 +5,6 @@ import { defaultLocale } from '@/i18n/config';
 
 const ROUTES = ['', '/about', '/services', '/work', '/our-team', '/press', '/contact'];
 
-// Both languages share one address, so each page is listed once.
 export default function sitemap(): MetadataRoute.Sitemap {
   const { legal, projects } = getContent(defaultLocale);
 
