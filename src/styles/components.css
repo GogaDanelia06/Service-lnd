@@ -30,7 +30,8 @@
     padding-block: 1.6px;
   }
 
-  .underline-swipe:hover {
+  .underline-swipe:hover,
+  .underline-swipe[aria-current='page'] {
     background-size: 100% 1px;
   }
 

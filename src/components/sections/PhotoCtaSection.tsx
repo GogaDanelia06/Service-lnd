@@ -41,7 +41,7 @@ export function PhotoCtaSection({
 
       <div className="site-pad flex flex-col items-start gap-8 pt-8 pb-[6.6vmax] min-[1280px]:absolute min-[1280px]:inset-x-0 min-[1280px]:bottom-0 min-[1280px]:flex-row min-[1280px]:items-center min-[1280px]:justify-between min-[1280px]:gap-[2.5vw] min-[1280px]:pt-0 min-[1280px]:pb-[2vw]">
         <h2 className="[--fs:2]">{mtavruli(heading)}</h2>
-        <p className="max-w-[46rem] flex-1 leading-[1.6] font-normal">{body}</p>
+        <p className="max-w-[46rem] flex-1 fe:text-justify leading-[1.6] font-normal">{body}</p>
         <ButtonLink href={action.href} className="shrink-0">
           {action.label}
         </ButtonLink>

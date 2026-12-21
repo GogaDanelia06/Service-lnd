@@ -26,7 +26,7 @@ export function CtaSection({
             <h2 style={headingFs ? ({ '--fs': headingFs } as CSSProperties) : undefined}>
               {mtavruli(heading)}
             </h2>
-            <p className="mt-[0.8em]">{body}</p>
+            <p className="mt-[0.8em] fe:text-justify">{body}</p>
           </FluidSpan>
 
           <FluidSpan span={{ desktop: [2, 6], mobile: [2, 6] }}>

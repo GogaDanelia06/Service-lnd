@@ -39,7 +39,7 @@ export function PrimaryNav({
               <Link
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className="inline-block py-[1.6px] whitespace-nowrap transition-opacity hover:opacity-70"
+                className="underline-swipe inline-block leading-[1.4] whitespace-nowrap"
               >
                 {item.label}
               </Link>
