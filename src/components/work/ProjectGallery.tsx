@@ -36,6 +36,11 @@ export function ProjectGallery({
     track.scrollTo({ left, behavior: 'smooth' });
   }, []);
 
+  const loadedSrc = useCallback((index: number) => {
+    const img = trackRef.current?.children[index]?.querySelector('img');
+    return img?.complete && img.naturalWidth > 0 ? img.currentSrc : undefined;
+  }, []);
+
   if (images.length === 0) return null;
 
   return (
@@ -55,6 +60,11 @@ export function ProjectGallery({
                   alt={image.alt}
                   fill
                   sizes="(max-width: 767px) 84vw, 46vw"
+                  quality={65}
+                  // Lazy slides only start downloading once the arrow is
+                  // pressed, so fetch them all up front, visible ones first.
+                  loading="eager"
+                  fetchPriority={index < 2 ? 'high' : 'low'}
                   className="object-cover"
                   {...blurFor(image.src)}
                 />
@@ -86,7 +96,13 @@ export function ProjectGallery({
       </div>
 
       {openAt !== null ? (
-        <Lightbox images={images} index={openAt} labels={labels} onClose={() => setOpenAt(null)} />
+        <Lightbox
+          images={images}
+          index={openAt}
+          labels={labels}
+          loadedSrc={loadedSrc}
+          onClose={() => setOpenAt(null)}
+        />
       ) : null}
     </Section>
   );

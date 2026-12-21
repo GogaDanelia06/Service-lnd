@@ -20,11 +20,14 @@ export function Lightbox({
   images,
   index,
   labels,
+  loadedSrc,
   onClose,
 }: {
   images: ProjectImage[];
   index: number;
   labels: GalleryLabels;
+  /** The gallery's own copy of a photo, if it has already been downloaded. */
+  loadedSrc: (index: number) => string | undefined;
   onClose: () => void;
 }) {
   const [at, setAt] = useState(index);
@@ -48,6 +51,9 @@ export function Lightbox({
 
   const image = images[at];
   if (!image) return null;
+
+  // Show the gallery's copy at once and let the larger file replace it.
+  const preview = loadedSrc(at);
 
   return createPortal(
     <div
@@ -74,7 +80,9 @@ export function Lightbox({
           sizes="92vw"
           priority
           className="object-contain"
-          {...blurFor(image.src)}
+          {...(preview
+            ? { style: { background: `url("${preview}") center / contain no-repeat` } }
+            : blurFor(image.src))}
         />
       </figure>
 
