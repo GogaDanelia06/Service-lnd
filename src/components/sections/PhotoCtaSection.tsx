@@ -35,7 +35,7 @@ export function PhotoCtaSection({
         />
       </div>
 
-      <div className="site-pad flex flex-col items-start gap-8 pt-8 pb-[6.6vmax] min-[1280px]:absolute min-[1280px]:inset-x-0 min-[1280px]:bottom-0 min-[1280px]:flex-row min-[1280px]:items-center min-[1280px]:justify-between min-[1280px]:gap-[2.5vw] min-[1440px]:gap-[1.5vw] min-[1280px]:pt-0 min-[1280px]:pb-[2vw]">
+      <div className="site-pad flex flex-col items-start gap-8 pt-8 pb-[6.6vmax] min-[1280px]:absolute min-[1280px]:inset-x-0 min-[1280px]:top-[85.5%] min-[1280px]:flex-row min-[1280px]:items-center min-[1280px]:justify-between min-[1280px]:gap-[2.5vw] min-[1440px]:gap-[1.5vw] min-[1280px]:py-0">
         <h2 className="[--fs:2]">{mtavruli(heading)}</h2>
         <p className="max-w-[46rem] leading-[1.6] font-normal fe:w-[43.5rem] fe:max-w-full min-[1280px]:w-[35.75rem] min-[1440px]:w-[48.75rem]">
           {body}
