@@ -10,7 +10,7 @@ import { blurFor } from '@/lib/blur';
 export function ServiceGroup({ items, heading }: { items: Service[]; heading: string }) {
   return (
     <Section height="medium" theme="white" offsetHeader>
-      <SectionContent className="pb-[2.4vmax]">
+      <SectionContent>
         <FluidGrid className="gap-y-[2vmax]">
           <FluidSpan span={{ desktop: [2, 26], mobile: [2, 10] }} className="mb-[3vmax]">
             <h1 className="[--fs:2.2]">{mtavruli(heading)}</h1>

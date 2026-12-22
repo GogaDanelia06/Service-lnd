@@ -426,7 +426,7 @@ studio's own supplied copy — the Georgian is verbatim from the client and the
 English is a translation of it.
 
 `Service` is `{ slug, title, body, list }` with `list` always present and
-sometimes empty (One Team has no bullets). Keeping it required rather than
+sometimes empty. Keeping it required rather than
 optional is what lets the dictionary test compare array lengths across locales,
 which is how a bullet dropped from one language gets caught.
 

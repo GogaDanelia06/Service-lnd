@@ -60,13 +60,6 @@ const items: Service[] = [
       'Delivery and installation of furniture and other interior elements',
     ],
   },
-  {
-    slug: 'one-team',
-    image: '',
-    title: 'One Team',
-    body: 'A vision that begins with an idea and ends with a result.',
-    list: [],
-  },
 ];
 
 export const services = {

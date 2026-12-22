@@ -14,22 +14,19 @@ export function SiteFooter({ content }: { content: Content }) {
     <Section as="footer" height="small" theme="white">
       <SectionContent>
         <FluidGrid className="gap-y-[2.4vmax] max-fe:text-center">
-          <FluidSpan span={{ desktop: [2, 8], mobile: [2, 10] }}>
+          <FluidSpan
+            span={{ desktop: [2, 26], mobile: [2, 10] }}
+            className="flex flex-col gap-[2.4vmax] fe:flex-row fe:items-start fe:justify-between"
+          >
             <h3>
               <span className="sr-only">{site.name}</span>
               <LogoVertical className="h-[var(--footer-logo)] w-auto max-fe:mx-auto" />
             </h3>
-          </FluidSpan>
 
-          <FluidSpan span={{ desktop: [8, 14], mobile: [2, 10] }}>
             <FooterLinks items={siteMap} label={ui.nav.footer} />
-          </FluidSpan>
 
-          <FluidSpan span={{ desktop: [14, 20], mobile: [2, 10] }}>
             <FooterLinks items={legalLinks} label={ui.sections.legal} />
-          </FluidSpan>
 
-          <FluidSpan span={{ desktop: [20, 26], mobile: [2, 10] }}>
             <ul className="footer-links">
               <li>
                 <a

@@ -1,19 +1,4 @@
 @layer components {
-  .closing-statement {
-    margin: 0;
-    font-size: 1rem;
-    line-height: 1.6;
-    text-align: start;
-    text-wrap: pretty;
-  }
-
-  @media (min-width: 600px) {
-    .closing-statement {
-      text-align: justify;
-      text-align-last: center;
-    }
-  }
-
   .service-figure {
     position: relative;
     overflow: hidden;

@@ -83,7 +83,7 @@ export const projects: Project[] = [
     index: '02',
     title: '02',
     summary: 'ჩრდილი, წყალი და დასაჯდომი ადგილი — შეთანხმებული ღიად.',
-    thumbnail: '/images/project-two-01.jpg',
+    thumbnail: '/images/project-two-cover.jpg',
     hero: '/images/project-two-hero.jpg',
     year: '2023',
     location: 'ავლაბარი, თბილისი',
