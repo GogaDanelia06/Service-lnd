@@ -6,7 +6,7 @@ import { ProjectGallery } from '@/components/work/ProjectGallery';
 import { ProjectHeader } from '@/components/work/ProjectHeader';
 import { ProjectSpec } from '@/components/work/ProjectSpec';
 import { getContent, shared } from '@/content';
-import { isLocale, locales } from '@/i18n/config';
+import { alternatesFor, isLocale, locales } from '@/i18n/config';
 import { getAdjacentProjects, getProject } from '@/lib/projects';
 
 type Params = { locale: string; slug: string };
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title: project.title,
     description: project.summary,
-    alternates: { canonical: `/work/${project.slug}` },
+    alternates: alternatesFor(locale, `/work/${project.slug}`),
     openGraph: {
       title: `${project.title} — ${getContent(locale).site.name}`,
       description: project.summary,
@@ -52,7 +52,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
       <ProjectSpec project={project} labels={ui.spec} />
       <ProjectGallery images={project.gallery} labels={ui.gallery} />
 
-      {next ? <NextProject project={next} label={ui.nextProject} /> : null}
+      {next ? <NextProject project={next} label={ui.nextProject} locale={locale} /> : null}
     </>
   );
 }

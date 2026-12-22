@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { CtaSection } from '@/components/sections/CtaSection';
 import { ServiceGroup } from '@/components/services/ServiceGroup';
 import { getContent } from '@/content';
-import { isLocale } from '@/i18n/config';
+import { alternatesFor, isLocale } from '@/i18n/config';
 
 export async function generateMetadata({
   params,
@@ -17,7 +17,7 @@ export async function generateMetadata({
   return {
     title: services.heading,
     description: site.description,
-    alternates: { canonical: '/services' },
+    alternates: alternatesFor(locale, '/services'),
   };
 }
 

@@ -5,7 +5,7 @@ import { FluidGrid, FluidSpan } from '@/components/fluid/FluidGrid';
 import { Section, SectionContent } from '@/components/fluid/Section';
 import { CtaImageSection } from '@/components/sections/CtaImageSection';
 import { getContent } from '@/content';
-import { isLocale } from '@/i18n/config';
+import { alternatesFor, isLocale } from '@/i18n/config';
 import { mtavruli } from '@/lib/mtavruli';
 
 type Quote = { quote: string; source: string; year: string };
@@ -21,7 +21,7 @@ export async function generateMetadata({
   return {
     title: ui.sections.press,
     description: site.description,
-    alternates: { canonical: '/press' },
+    alternates: alternatesFor(locale, '/press'),
   };
 }
 

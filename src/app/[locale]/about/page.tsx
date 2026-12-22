@@ -5,7 +5,7 @@ import { FluidGrid, FluidSpan } from '@/components/fluid/FluidGrid';
 import { Section, SectionContent } from '@/components/fluid/Section';
 import { PhotoCtaSection } from '@/components/sections/PhotoCtaSection';
 import { getContent } from '@/content';
-import { isLocale } from '@/i18n/config';
+import { alternatesFor, isLocale } from '@/i18n/config';
 import { mtavruli } from '@/lib/mtavruli';
 
 export async function generateMetadata({
@@ -19,7 +19,7 @@ export async function generateMetadata({
   return {
     title: ui.sections.about,
     description: about.body[0],
-    alternates: { canonical: '/about' },
+    alternates: alternatesFor(locale, '/about'),
   };
 }
 

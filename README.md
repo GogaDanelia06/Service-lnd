@@ -21,14 +21,14 @@ pnpm dev
 
 ## Stack
 
-| | |
-|---|---|
-| Framework | Next.js 15 (App Router, React 19, RSC) |
-| Language | TypeScript, `strict` + `noUncheckedIndexedAccess` |
-| Styling | Tailwind CSS v4 (CSS-first `@theme`), no runtime CSS-in-JS |
-| Forms | React 19 `useActionState` + Server Actions + Zod |
-| Images | `next/image` (AVIF/WebP), `sizes` derived from grid spans |
-| Tests | Vitest |
+|           |                                                            |
+| --------- | ---------------------------------------------------------- |
+| Framework | Next.js 15 (App Router, React 19, RSC)                     |
+| Language  | TypeScript, `strict` + `noUncheckedIndexedAccess`          |
+| Styling   | Tailwind CSS v4 (CSS-first `@theme`), no runtime CSS-in-JS |
+| Forms     | React 19 `useActionState` + Server Actions + Zod           |
+| Images    | `next/image` (AVIF/WebP), `sizes` derived from grid spans  |
+| Tests     | Vitest                                                     |
 
 Every route is statically prerendered; first-load JS is ~113 kB. The only
 client components are the header (samples scroll position), the mobile nav,
@@ -36,26 +36,26 @@ the two reveal primitives, the parallax image and the contact form.
 
 ## Scripts
 
-| | |
-|---|---|
-| `pnpm dev` | Development server |
-| `pnpm build` / `pnpm start` | Production build and serve |
-| `pnpm typecheck` | `tsc --noEmit` |
-| `pnpm lint` | ESLint |
-| `pnpm test` | Vitest |
-| `pnpm assets:blur` | Regenerate the blurred previews after changing anything in `public/images` |
+|                             |                                                                            |
+| --------------------------- | -------------------------------------------------------------------------- |
+| `pnpm dev`                  | Development server                                                         |
+| `pnpm build` / `pnpm start` | Production build and serve                                                 |
+| `pnpm typecheck`            | `tsc --noEmit`                                                             |
+| `pnpm lint`                 | ESLint                                                                     |
+| `pnpm test`                 | Vitest                                                                     |
+| `pnpm assets:blur`          | Regenerate the blurred previews after changing anything in `public/images` |
 
 ## Languages
 
 The site ships in **English** and **Georgian**, both statically prerendered.
 
-| | |
-|---|---|
-| Routes | `/about`, `/work/...` — one address for both languages. The pages are built under `/ka` and `/en` internally |
-| Default | Georgian. `src/middleware.ts` serves the page in the visitor's language without changing the address |
-| Detection | `locale` cookie, then `ka` |
-| Switching | One label naming the other language: **ENG** on Georgian pages, **GEO** on English ones. It links to `/en/<page>` or `/ka/<page>`; the middleware stores the choice and returns the visitor to `/<page>`. Such a link also works for sharing one language on purpose |
-| SEO | Per-locale `<html lang>`, one canonical per page. Search engines send no cookie, so they index the Georgian version only |
+|           |                                                                                                                                                                             |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Routes    | Georgian has no prefix (`/about`), English lives under `/en` (`/en/about`). The pages are built under `/ka` and `/en`; `src/middleware.ts` serves `/about` from `/ka/about` |
+| Default   | Georgian. Old `/ka/...` links redirect to the address without the prefix                                                                                                    |
+| Links     | `localePath(locale, path)` adds the prefix; `getContent()` already applies it to every `href` in the dictionaries                                                           |
+| Switching | One label naming the other language: **ENG** on Georgian pages, **GEO** on English ones, linking to the same page in that language                                          |
+| SEO       | Per-locale `<html lang>`, a canonical per language, `hreflang` alternates and both languages in the sitemap                                                                 |
 
 Copy lives in `src/content/en/` and `src/content/ka/` as parallel modules;
 `getContent(locale)` returns one merged dictionary. Adding a third language
@@ -108,7 +108,7 @@ it, but it is worth checking headline blocks when editing copy.
 ## Conventions
 
 - **No comments in source.** Every `.ts`, `.tsx`, `.mjs` and `.css` file is
-  comment-free. This README is therefore the only record of *why* the numbers
+  comment-free. This README is therefore the only record of _why_ the numbers
   are what they are — the fluid type formula, the grid math, the failure modes
   the motion code guards against. Treat it as part of the source.
 - **No file over 120 lines.** Anything approaching it gets split by
@@ -191,7 +191,7 @@ one CTA, 406 px beside an image, 86 px under a statistics row, and a hard 90 px
 gap between a heading and the body beneath it.
 
 **Section labels always span the full content width.** With dense packing, a
-narrow label leaves its row half-free and the *next* free block slides up
+narrow label leaves its row half-free and the _next_ free block slides up
 beside it — on the home page the body paragraph jumped up next to the `(02)`
 label instead of sitting beside its heading. A full-width label closes the row.
 
@@ -199,21 +199,21 @@ label instead of sitting beside its heading. A full-width label closes the row.
 
 **Width comes from the grid; height comes from `aspect-ratio`.** Never the
 other way round. Pinning height first — `h-full` on an aspect-ratio box — lets
-the media compute its *width* from its height and escape the grid entirely.
+the media compute its _width_ from its height and escape the grid entirely.
 That bug shipped an image 21px past the right edge of the viewport during
 development.
 
 ### Section heights
 
-Only sections that are *meant* to be tall carry a `min-height`:
+Only sections that are _meant_ to be tall carry a `min-height`:
 
-| height | padding-block | min-height |
-|---|---|---|
-| `hero` | `3.4vmax` | `100svh` |
-| `small` | `3.3vmax` | — |
-| `medium` | `6.6vmax` | — |
-| `large` | `10vmax` | `100vh` |
-| `custom` | `6.6vmax` | `N × 10vh` |
+| height   | padding-block | min-height |
+| -------- | ------------- | ---------- |
+| `hero`   | `3.4vmax`     | `100svh`   |
+| `small`  | `3.3vmax`     | —          |
+| `medium` | `6.6vmax`     | —          |
+| `large`  | `10vmax`      | `100vh`    |
+| `custom` | `6.6vmax`     | `N × 10vh` |
 
 `small` and `medium` used to floor at `33vh` / `66vh`, which is dead space
 whenever the content is shorter than that. Padding alone carries the rhythm.
@@ -233,12 +233,12 @@ Headings use a fluid curve rather than breakpoint steps:
 font-size = v × 1rem + (v − 1) × (min(1.2vmax, 18px) − 16px)
 ```
 
-| token | `v` | @375×812 | @1000×800 | @1440×900 | ≥1500 |
-|---|---|---|---|---|---|
-| `h1` | 4.0 | 45.23 px | 52.00 px | 67.84 px | 70.00 px |
-| `h2` | 2.8 | 33.54 | 37.60 | 47.10 | 48.40 |
-| `h3` | 2.2 | 28.44 | 31.60 | 39.66 | 40.60 |
-| `h4` | 1.6 | 21.85 | 23.20 | 26.37 | 26.80 |
+| token | `v` | @375×812 | @1000×800 | @1440×900 | ≥1500    |
+| ----- | --- | -------- | --------- | --------- | -------- |
+| `h1`  | 4.0 | 45.23 px | 52.00 px  | 67.84 px  | 70.00 px |
+| `h2`  | 2.8 | 33.54    | 37.60     | 47.10     | 48.40    |
+| `h3`  | 2.2 | 28.44    | 31.60     | 39.66     | 40.60    |
+| `h4`  | 1.6 | 21.85    | 23.20     | 26.37     | 26.80    |
 
 The `18px` ceiling is where the 1500 px max content width clamps the curve.
 Body copy is a flat `1rem / 1.8` at every width — it does **not** scale.
@@ -259,13 +259,13 @@ grid-template-columns:
   minmax(gutter, 1fr) repeat(N, minmax(0, cell)) minmax(gutter, 1fr)
 ```
 
-| | ≤767 px | ≥768 px |
-|---|---|---|
-| columns `N` | 8 | 24 |
-| site gutter | `6vw` | `4vw` |
-| gap | `11px` | `11px` |
-| `cell` | `(1500px − 11px × (N−1)) / N` | same |
-| row minimum | `24px` (flat) | `0.0215 × min(100vw − 2×gutter, 1500px)` |
+|             | ≤767 px                       | ≥768 px                                  |
+| ----------- | ----------------------------- | ---------------------------------------- |
+| columns `N` | 8                             | 24                                       |
+| site gutter | `6vw`                         | `4vw`                                    |
+| gap         | `11px`                        | `11px`                                   |
+| `cell`      | `(1500px − 11px × (N−1)) / N` | same                                     |
+| row minimum | `24px` (flat)                 | `0.0215 × min(100vw − 2×gutter, 1500px)` |
 
 Above 1700 px the gutter becomes `(100vw − 1500px) / 2`, capping content at
 1500 px.
@@ -273,41 +273,41 @@ Above 1700 px the gutter becomes `(100vw − 1500px) / 2`, capping content at
 ### Rhythm and colour
 
 | section height | padding-block | min-height |
-|---|---|---|
-| hero | `3.4vmax` | `100svh` |
-| small | `3.3vmax` | `33vh` |
-| medium | `6.6vmax` | `66vh` |
-| large | `10vmax` | `100vh` |
+| -------------- | ------------- | ---------- |
+| hero           | `3.4vmax`     | `100svh`   |
+| small          | `3.3vmax`     | `33vh`     |
+| medium         | `6.6vmax`     | `66vh`     |
+| large          | `10vmax`      | `100vh`    |
 
 The header is one knob. `--logo-scale` multiplies `--logo-size` into
 `--logo-height`, and `--header-height` is padding plus that — so the rendered
 mark and the offset every `offsetHeader` section reserves for it can never
 drift apart. Resizing the logo is one number in `src/styles/tokens.css`.
 
-| token | value | role |
-|---|---|---|
-| `paper` | `#f6f4ef` | bone off-white, the default ground |
-| `stone` | `#e7e4db` | tinted section, used for rhythm |
-| `ink` | `#14151a` | near-black with a cool cast |
-| `navy` | `#1b2a5c` | ultramarine, the dark sections |
-| `blue` | `#2743a8` | accent on light — text **and** fill |
-| `blue-light` | `#8fa6f0` | accent on dark — text **and** fill |
+| token        | value     | role                                |
+| ------------ | --------- | ----------------------------------- |
+| `paper`      | `#f6f4ef` | bone off-white, the default ground  |
+| `stone`      | `#e7e4db` | tinted section, used for rhythm     |
+| `ink`        | `#14151a` | near-black with a cool cast         |
+| `navy`       | `#1b2a5c` | ultramarine, the dark sections      |
+| `blue`       | `#2743a8` | accent on light — text **and** fill |
+| `blue-light` | `#8fa6f0` | accent on dark — text **and** fill  |
 
-| section theme | background | text | accent |
-|---|---|---|---|
-| `white` | paper | ink | blue |
-| `tint` | stone | ink | blue |
-| `dark` | navy | paper | blue-light |
-| `black` | ink | paper | blue-light |
+| section theme | background | text  | accent     |
+| ------------- | ---------- | ----- | ---------- |
+| `white`       | paper      | ink   | blue       |
+| `tint`        | stone      | ink   | blue       |
+| `dark`        | navy       | paper | blue-light |
+| `black`       | ink        | paper | blue-light |
 
 Ultramarine needs only one accent tone per ground, unlike a warm accent:
-`#2743a8` measures **7.78:1** on paper in *both* directions, so the same value
+`#2743a8` measures **7.78:1** on paper in _both_ directions, so the same value
 works as 11px label text and as a button fill. `#8fa6f0` does the same job on
 dark — 7.71:1 on ink, 5.80:1 on navy.
 
 Rules and hairlines use `--rule`. A fixed film-grain layer sits over
 everything at 3.5 % opacity in `multiply` — a few percent of noise is what
-stops large flat areas reading as flat *screen* rather than flat *paper*.
+stops large flat areas reading as flat _screen_ rather than flat _paper_.
 
 ### Contrast is verified, not assumed
 
@@ -359,7 +359,7 @@ keeps people moving through the work instead of bouncing to the footer.
 
 Every reveal shares one hook, `useReveal`, because a failed trigger is not a
 missing fade — `SplitText` masks its words, so a missed trigger means a
-missing *headline*. It has five independent ways to fire:
+missing _headline_. It has five independent ways to fire:
 
 1. Server output is unmasked, ordinary markup — no JS, no problem.
 2. Masking is applied in a layout effect, before paint, so it never flashes.
@@ -402,7 +402,7 @@ Body copy is **Poppins Light**, exactly what the reference uses. Meta is
 One knob exists for the substitution:
 
 ```css
---heading-tracking: -0.006em;  /* set to 0 if you license Acumin Pro */
+--heading-tracking: -0.006em; /* set to 0 if you license Acumin Pro */
 ```
 
 Archivo runs ~1.7 % wide against Acumin on some strings — enough to change
@@ -482,7 +482,6 @@ The server remains the authority. Client validation is an enhancement and is
 trivially bypassed; every submission is re-parsed server-side, and the
 honeypot returns a fake success so bots learn nothing.
 
-
 ### Turning delivery on
 
 Nothing is sent until one transport is configured. Copy `.env.example` to
@@ -525,7 +524,6 @@ No rate limiting. The honeypot stops naive bots, but a determined script can
 still POST the action repeatedly. On Vercel, add a WAF rule or put the action
 behind Upstash Ratelimit - in-memory counters do not work across serverless
 instances.
-
 
 ## Accessibility
 

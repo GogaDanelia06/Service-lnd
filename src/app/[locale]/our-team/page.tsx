@@ -9,7 +9,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { SplitText } from '@/components/ui/SplitText';
 import { getContent } from '@/content';
 import type { TeamMember } from '@/content/types';
-import { isLocale } from '@/i18n/config';
+import { alternatesFor, isLocale } from '@/i18n/config';
 import { TEAM_SPANS } from '@/lib/team-layout';
 import { sizesForColumn } from '@/lib/fluid';
 import { mtavruli } from '@/lib/mtavruli';
@@ -26,7 +26,7 @@ export async function generateMetadata({
   return {
     title: ui.sections.team,
     description: site.description,
-    alternates: { canonical: '/our-team' },
+    alternates: alternatesFor(locale, '/our-team'),
   };
 }
 

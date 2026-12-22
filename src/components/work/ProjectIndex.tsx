@@ -2,15 +2,16 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import type { Project } from '@/content/types';
+import { localePath, type Locale } from '@/i18n/config';
 import { mtavruli } from '@/lib/mtavruli';
 import { blurFor } from '@/lib/blur';
 
-export function ProjectIndex({ projects }: { projects: Project[] }) {
+export function ProjectIndex({ projects, locale }: { projects: Project[]; locale: Locale }) {
   return (
     <ul className="grid grid-cols-1 gap-10 px-[var(--site-gutter)] fe:grid-cols-2">
       {projects.map((project, index) => (
         <li key={project.slug}>
-          <Link href={`/work/${project.slug}`} className="group block">
+          <Link href={localePath(locale, `/work/${project.slug}`)} className="group block">
             <div className="media media--fade aspect-[4/3]">
               <Image
                 src={project.thumbnail}

@@ -3,9 +3,18 @@ import Link from 'next/link';
 import { FluidGrid, FluidSpan } from '@/components/fluid/FluidGrid';
 import { Section, SectionContent } from '@/components/fluid/Section';
 import type { Project } from '@/content/types';
+import { localePath, type Locale } from '@/i18n/config';
 import { mtavruli } from '@/lib/mtavruli';
 
-export function NextProject({ project, label }: { project: Project; label: string }) {
+export function NextProject({
+  project,
+  label,
+  locale,
+}: {
+  project: Project;
+  label: string;
+  locale: Locale;
+}) {
   return (
     <Section height="small" theme="white">
       <SectionContent>
@@ -13,7 +22,7 @@ export function NextProject({ project, label }: { project: Project; label: strin
           <FluidSpan span={{ desktop: [2, 26], mobile: [2, 10] }}>
             <div className="flex justify-end">
               <Link
-                href={`/work/${project.slug}`}
+                href={localePath(locale, `/work/${project.slug}`)}
                 aria-label={`${label}: ${project.title}`}
                 className="next-project inline-flex items-center gap-4"
               >

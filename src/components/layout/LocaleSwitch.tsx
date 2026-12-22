@@ -2,7 +2,14 @@
 
 import { usePathname } from 'next/navigation';
 
-import { localeNames, localeShort, otherLocale, stripLocale, type Locale } from '@/i18n/config';
+import {
+  localeNames,
+  localePath,
+  localeShort,
+  otherLocale,
+  stripLocale,
+  type Locale,
+} from '@/i18n/config';
 
 export function LocaleSwitch({ locale, label }: { locale: Locale; label: string }) {
   const pathname = usePathname();
@@ -10,7 +17,7 @@ export function LocaleSwitch({ locale, label }: { locale: Locale; label: string 
 
   return (
     <a
-      href={`/${next}${stripLocale(pathname)}`}
+      href={localePath(next, stripLocale(pathname))}
       hrefLang={next}
       aria-label={`${label}: ${localeNames[next]}`}
       title={localeNames[next]}

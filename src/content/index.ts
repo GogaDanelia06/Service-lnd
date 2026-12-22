@@ -10,7 +10,20 @@ import { projects as kaProjects } from '@/content/ka/projects';
 import { services as kaServices } from '@/content/ka/services';
 import * as kaSite from '@/content/ka/site';
 import { team as kaTeam } from '@/content/ka/team';
-import type { Locale } from '@/i18n/config';
+import { localePath, type Locale } from '@/i18n/config';
+
+function localizeLinks<T>(value: T, locale: Locale): T {
+  if (Array.isArray(value)) return value.map((item) => localizeLinks(item, locale)) as T;
+  if (!value || typeof value !== 'object') return value;
+  return Object.fromEntries(
+    Object.entries(value).map(([key, inner]) => [
+      key,
+      key === 'href' && typeof inner === 'string'
+        ? localePath(locale, inner)
+        : localizeLinks(inner, locale),
+    ]),
+  ) as T;
+}
 
 const DICTIONARIES = {
   en: {
@@ -33,8 +46,13 @@ const DICTIONARIES = {
 
 export type Content = (typeof DICTIONARIES)['en'];
 
+const LOCALIZED: Record<Locale, Content> = {
+  en: localizeLinks(DICTIONARIES.en, 'en'),
+  ka: localizeLinks(DICTIONARIES.ka, 'ka'),
+};
+
 export function getContent(locale: Locale): Content {
-  return DICTIONARIES[locale];
+  return LOCALIZED[locale];
 }
 
 export const shared = {

@@ -5,7 +5,15 @@ import { fontClass } from '@/app/fonts';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { getContent, shared } from '@/content';
-import { htmlLang, isLocale, locales, ogLocale, type Locale } from '@/i18n/config';
+import {
+  alternatesFor,
+  htmlLang,
+  localePath,
+  isLocale,
+  locales,
+  ogLocale,
+  type Locale,
+} from '@/i18n/config';
 
 import '@/app/globals.css';
 
@@ -32,10 +40,10 @@ export async function generateMetadata({
       siteName: site.name,
       title: `${site.name} — ${site.tagline}`,
       description: site.description,
-      url: shared.url,
+      url: `${shared.url}${localePath(locale, '/')}`,
     },
     twitter: { card: 'summary_large_image' },
-    alternates: { canonical: '/' },
+    alternates: alternatesFor(locale, '/'),
   };
 }
 
@@ -83,7 +91,7 @@ export default async function LocaleLayout({
           socials={shared.socials}
         />
         <main id="main">{children}</main>
-        <SiteFooter content={content} />
+        <SiteFooter content={content} locale={locale} />
 
         <script
           type="application/ld+json"

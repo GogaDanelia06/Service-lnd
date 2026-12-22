@@ -4,10 +4,14 @@ import { FooterLinks } from '@/components/layout/FooterLinks';
 import { LogoVertical } from '@/components/layout/LogoVertical';
 import { SocialIcon } from '@/components/layout/SocialIcon';
 import { shared, type Content } from '@/content';
+import { localePath, type Locale } from '@/i18n/config';
 
-export function SiteFooter({ content }: { content: Content }) {
+export function SiteFooter({ content, locale }: { content: Content; locale: Locale }) {
   const { site, ui, nav, legal } = content;
-  const legalLinks = legal.map((page) => ({ label: page.label, href: `/legal/${page.slug}` }));
+  const legalLinks = legal.map((page) => ({
+    label: page.label,
+    href: localePath(locale, `/legal/${page.slug}`),
+  }));
   const siteMap = nav.flatMap((item) => [item, ...(item.children ?? [])]);
 
   return (

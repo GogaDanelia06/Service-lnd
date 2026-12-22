@@ -32,6 +32,21 @@ export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
 }
 
+export function localePath(locale: Locale, path: string): string {
+  if (locale === defaultLocale || !path.startsWith('/') || path.startsWith('//')) return path;
+  return path === '/' ? `/${locale}` : `/${locale}${path}`;
+}
+
+export function alternatesFor(locale: Locale, path: string) {
+  return {
+    canonical: localePath(locale, path),
+    languages: {
+      ...Object.fromEntries(locales.map((option) => [option, localePath(option, path)])),
+      'x-default': localePath(defaultLocale, path),
+    },
+  };
+}
+
 export function stripLocale(pathname: string): string {
   const [, first = '', ...rest] = pathname.split('/');
   return isLocale(first) ? `/${rest.join('/').replace(/^[/\\]+/, '')}` : pathname;

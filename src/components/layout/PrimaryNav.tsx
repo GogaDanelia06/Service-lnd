@@ -5,8 +5,10 @@ import { useState } from 'react';
 
 import { NavDropdown } from '@/components/layout/NavDropdown';
 import type { NavItem } from '@/content';
+import { stripLocale } from '@/i18n/config';
 
-function isActive(pathname: string, href: string): boolean {
+function isActive(pathname: string, link: string): boolean {
+  const href = stripLocale(link);
   if (href === '/') return pathname === href;
   return pathname === href || pathname.startsWith(`${href}/`);
 }

@@ -6,7 +6,7 @@ import { Section, SectionContent } from '@/components/fluid/Section';
 import { CtaSection } from '@/components/sections/CtaSection';
 import { ProjectIndex } from '@/components/work/ProjectIndex';
 import { getContent } from '@/content';
-import { isLocale } from '@/i18n/config';
+import { alternatesFor, isLocale } from '@/i18n/config';
 import { mtavruli } from '@/lib/mtavruli';
 
 export async function generateMetadata({
@@ -20,7 +20,7 @@ export async function generateMetadata({
   return {
     title: workPage.heading,
     description: site.description,
-    alternates: { canonical: '/work' },
+    alternates: alternatesFor(locale, '/work'),
   };
 }
 
@@ -44,7 +44,7 @@ export default async function WorkIndexPage({ params }: { params: Promise<{ loca
 
       <Section height="medium" theme="white">
         <div className="py-[3.3vmax]">
-          <ProjectIndex projects={projects} />
+          <ProjectIndex projects={projects} locale={locale} />
         </div>
       </Section>
 

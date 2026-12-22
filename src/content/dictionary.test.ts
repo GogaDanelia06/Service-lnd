@@ -47,6 +47,22 @@ describe('dictionaries', () => {
     expect(shapes[locale]).toEqual(shapes.en);
   });
 
+  it('every internal English link carries the /en prefix and Georgian ones none', () => {
+    const links = (value: unknown): string[] =>
+      Array.isArray(value)
+        ? value.flatMap(links)
+        : value && typeof value === 'object'
+          ? Object.entries(value).flatMap(([k, v]) =>
+              k === 'href' && typeof v === 'string' ? [v] : links(v),
+            )
+          : [];
+    const en = links(getContent('en')).filter((href) => href.startsWith('/'));
+    const ka = links(getContent('ka')).filter((href) => href.startsWith('/'));
+    expect(en.length).toBeGreaterThan(0);
+    expect(en.every((href) => href === '/en' || href.startsWith('/en/'))).toBe(true);
+    expect(ka.some((href) => href.startsWith('/en') || href.startsWith('/ka'))).toBe(false);
+  });
+
   it('ka has no untranslated Latin copy', () => {
     const leaks: string[] = [];
 

@@ -9,7 +9,7 @@ import { MobileNav } from '@/components/layout/MobileNav';
 import { PrimaryNav } from '@/components/layout/PrimaryNav';
 import { SocialIcon } from '@/components/layout/SocialIcon';
 import type { NavItem } from '@/content';
-import { stripLocale, type Locale } from '@/i18n/config';
+import { localePath, stripLocale, type Locale } from '@/i18n/config';
 
 type Social = { label: string; href: string };
 
@@ -44,7 +44,7 @@ export function SiteHeader({
         <PrimaryNav nav={nav} label={ui.nav.primary} pathname={pathname} />
 
         <Link
-          href="/"
+          href={localePath(locale, '/')}
           aria-label={`${site.name} — ${ui.home}`}
           className="col-start-2 relative z-30 flex items-center"
         >

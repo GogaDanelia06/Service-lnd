@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { FluidGrid, FluidSpan } from '@/components/fluid/FluidGrid';
 import { Section, SectionContent } from '@/components/fluid/Section';
 import { getContent } from '@/content';
-import { isLocale, locales } from '@/i18n/config';
+import { alternatesFor, isLocale, locales } from '@/i18n/config';
 import { mtavruli } from '@/lib/mtavruli';
 
 type Params = { locale: string; slug: string };
@@ -23,8 +23,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { locale, slug } = await params;
   const page = getPage(locale, slug);
-  if (!page) return {};
-  return { title: page.title, alternates: { canonical: `/legal/${slug}` } };
+  if (!page || !isLocale(locale)) return {};
+  return { title: page.title, alternates: alternatesFor(locale, `/legal/${slug}`) };
 }
 
 export default async function LegalPage({ params }: { params: Promise<Params> }) {

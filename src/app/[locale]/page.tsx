@@ -47,7 +47,7 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
 
       <Section height="medium" theme="white">
         <div className="py-[3.3vmax]">
-          <ProjectIndex projects={projects} />
+          <ProjectIndex projects={projects} locale={locale} />
         </div>
       </Section>
 

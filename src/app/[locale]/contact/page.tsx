@@ -6,7 +6,7 @@ import { FluidBlock, FluidGrid } from '@/components/fluid/FluidGrid';
 import { Section, SectionContent } from '@/components/fluid/Section';
 import { SocialIcon } from '@/components/layout/SocialIcon';
 import { getContent, shared } from '@/content';
-import { isLocale } from '@/i18n/config';
+import { alternatesFor, isLocale } from '@/i18n/config';
 import { mtavruli } from '@/lib/mtavruli';
 
 export async function generateMetadata({
@@ -20,7 +20,7 @@ export async function generateMetadata({
   return {
     title: ui.sections.contact,
     description: contact.body,
-    alternates: { canonical: '/contact' },
+    alternates: alternatesFor(locale, '/contact'),
   };
 }
 
