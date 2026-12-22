@@ -84,7 +84,7 @@ export function SubmitButton({ send, sending }: { send: string; sending: string 
   const { pending } = useFormStatus();
 
   return (
-    <Button type="submit" disabled={pending} className="btn-reverse">
+    <Button type="submit" disabled={pending}>
       {pending ? sending : send}
     </Button>
   );

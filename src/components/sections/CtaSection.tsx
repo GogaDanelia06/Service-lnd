@@ -30,7 +30,7 @@ export function CtaSection({
           </FluidSpan>
 
           <FluidSpan span={{ desktop: [2, 6], mobile: [2, 6] }}>
-            <ButtonLink href={action.href} className="btn-stretch btn-reverse">
+            <ButtonLink href={action.href} className="btn-stretch">
               {action.label}
             </ButtonLink>
           </FluidSpan>
