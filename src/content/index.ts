@@ -43,7 +43,7 @@ export const shared = {
   email: 'info@montavia.ge',
   socials: [
     { label: 'WhatsApp', href: 'https://wa.me/995322000000' },
-    { label: 'Facebook', href: 'https://facebook.com/' },
+    { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61594059901939' },
     { label: 'Instagram', href: 'https://instagram.com/' },
   ],
 };
